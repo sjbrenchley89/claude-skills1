@@ -24,7 +24,7 @@ When skills are published to **ClawHub** (clawhub.com):
 
 ### Production Agents
 
-**16 Agents Currently Available**:
+**17 Agents Currently Available**:
 
 | Agent | Domain | Description |
 |-------|--------|-------------|
@@ -43,6 +43,7 @@ When skills are published to **ClawHub** (clawhub.com):
 | [cs-growth-strategist](business-growth/cs-growth-strategist.md) | Business | Growth strategy and revenue optimization |
 | [cs-financial-analyst](finance/cs-financial-analyst.md) | Finance | Financial analysis, DCF valuation, SaaS metrics |
 | [cs-project-manager](project-management/cs-project-manager.md) | PM | Project management with Atlassian integration |
+| [cs-super-pmo-agent](project-management/cs-super-pmo-agent.md) | PM | PMO Director: portfolio governance, cross-program risk, meeting-effectiveness coaching, executive comms |
 | [cs-quality-regulatory](ra-qm-team/cs-quality-regulatory.md) | RA/QM | Regulatory affairs and quality management |
 
 **Template Available**: [templates/agent-template.md](../templates/agent-template.md) (318 lines) - Use this to create new agents

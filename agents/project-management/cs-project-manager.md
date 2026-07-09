@@ -494,6 +494,7 @@ echo "Template: ../../project-management/senior-pm/assets/executive_report_templ
 
 ## Related Agents
 
+- [cs-super-pmo-agent](cs-super-pmo-agent.md) -- Portfolio governance, cross-program risk, meeting-effectiveness coaching, and executive comms; hand off here for anything spanning more than one project
 - [cs-product-manager](../product/cs-product-manager.md) -- Product prioritization with RICE, customer discovery, PRD development
 - [cs-agile-product-owner](../product/cs-agile-product-owner.md) -- User story generation, backlog management, acceptance criteria (planned)
 - cs-scrum-master -- Dedicated Scrum ceremony facilitation and team coaching (planned)

@@ -13,7 +13,7 @@ This guide covers the 9 production-ready project management skills, 12 Python au
 6. **atlassian-templates/** - Template scaffolding (1 script)
 
 **Total Tools:** 12 Python automation tools
-**Agent:** cs-project-manager (orchestrates all 6 skills)
+**Agents:** cs-project-manager (sprint execution, orchestrates senior-pm/scrum-master/jira-expert/confluence-expert/atlassian-admin/atlassian-templates); cs-super-pmo-agent (portfolio governance, adds meeting-analyzer + team-communications)
 **Slash Commands:** 3 (/sprint-health, /project-health, /retro)
 **Key Feature:** Atlassian MCP Server integration for direct Jira/Confluence operations
 
