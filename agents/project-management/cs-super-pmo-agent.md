@@ -28,17 +28,17 @@ The cs-super-pmo-agent does not replace cs-project-manager. Use cs-project-manag
 1. **Project Health Dashboard**
    - **Purpose:** Portfolio-level RAG dashboard across all active projects
    - **Path:** `../../project-management/skills/senior-pm/scripts/project_health_dashboard.py`
-   - **Usage:** `python ../../project-management/skills/senior-pm/scripts/project_health_dashboard.py portfolio_data.json`
+   - **Usage:** `python ../../project-management/skills/senior-pm/scripts/project_health_dashboard.py portfolio_data.json --format json` (default text output truncates project lists to 5)
 
 2. **Risk Matrix Analyzer**
-   - **Purpose:** Probability-impact risk scoring (`risk_score`, `risk_level`) and portfolio risk exposure across programs. The tool does not compute Expected Monetary Value (EMV) or emit an `owner` field in its output — both must be read from the risk register input directly, or EMV calculated manually per `risk-management-framework.md` for risks the tool flags as critical/high.
+   - **Purpose:** Probability-impact risk scoring (`risk_score`, `risk_level`) and portfolio risk exposure across programs. The tool does not compute Expected Monetary Value (EMV) or emit an `owner` field — read owner from the risk register input directly. EMV requires a real probability percentage and dollar impact supplied by the PM (see `risk-management-framework.md`); it is not derivable from this script's `probability` (1-5 ordinal) or `cost_impact` (usually unset) fields.
    - **Path:** `../../project-management/skills/senior-pm/scripts/risk_matrix_analyzer.py`
-   - **Usage:** `python ../../project-management/skills/senior-pm/scripts/risk_matrix_analyzer.py portfolio_risks.json`
+   - **Usage:** `python ../../project-management/skills/senior-pm/scripts/risk_matrix_analyzer.py portfolio_risks.json --format json` (default text output truncates top risks to 5)
 
 3. **Resource Capacity Planner**
    - **Purpose:** Cross-project resource allocation, over-allocation detection, rebalancing
    - **Path:** `../../project-management/skills/senior-pm/scripts/resource_capacity_planner.py`
-   - **Usage:** `python ../../project-management/skills/senior-pm/scripts/resource_capacity_planner.py all_teams.json`
+   - **Usage:** `python ../../project-management/skills/senior-pm/scripts/resource_capacity_planner.py all_teams.json --format json` (default text output truncates each utilization bucket to 3)
 
 **Knowledge Bases:**
 
@@ -126,20 +126,22 @@ No scripts — relies on SKILL.md routing plus reference files:
 
 **Steps:**
 
-1. **Generate the health dashboard** across all active projects:
+1. **Generate the health dashboard** across all active projects, using `--format json` — the default text output caps intervention/top-project lists at 5 and won't cover a full portfolio:
    ```bash
-   python ../../project-management/skills/senior-pm/scripts/project_health_dashboard.py portfolio_data.json
+   python ../../project-management/skills/senior-pm/scripts/project_health_dashboard.py portfolio_data.json --format json
    ```
-2. **Aggregate risk exposure** and rank by the tool's `risk_score`/`risk_level` output:
+   - Read every entry in the JSON `project_scores` array, not just the text summary's top 5.
+2. **Aggregate risk exposure** and rank by the tool's `risk_score`/`risk_level`, using `--format json` — the default text output's "top risks" section is hardcoded to the top 5, not 10:
    ```bash
-   python ../../project-management/skills/senior-pm/scripts/risk_matrix_analyzer.py portfolio_risks.json
+   python ../../project-management/skills/senior-pm/scripts/risk_matrix_analyzer.py portfolio_risks.json --format json
    ```
-   - The tool's output does not include `owner` or a dollar-value EMV — cross-reference the top-ranked risks against the risk register input directly to check ownership, and calculate EMV manually per `risk-management-framework.md` (Probability × Financial Impact) only for risks flagged critical/high.
+   - The JSON output still omits `owner` and any dollar-value EMV. Cross-reference the top-ranked risks against the risk register input directly for ownership. Do not attempt to compute EMV from this tool's fields: `probability` is a 1-5 ordinal level (not a percentage) and the register's `cost_impact` field is routinely unset in practice — treat EMV as a separate, manual exercise (per `risk-management-framework.md`) that requires the PM to supply a real probability percentage and dollar impact, not something derivable from this script's output.
    - Flag any critical/high risk with no assigned owner in the register.
-3. **Check resource posture** across all teams, not just one:
+3. **Check resource posture** across all teams, not just one, using `--format json` — the default text output caps each utilization bucket at 3 names ("...and N more"):
    ```bash
-   python ../../project-management/skills/senior-pm/scripts/resource_capacity_planner.py all_teams.json
+   python ../../project-management/skills/senior-pm/scripts/resource_capacity_planner.py all_teams.json --format json
    ```
+   - The tool buckets people by each resource's own `current_utilization` field — it does not sum a person's `current_allocation` entries across multiple projects. The input must already have cross-project utilization pre-aggregated per person, or this step will silently miss over-allocated individuals.
    - Identify individuals over 100% allocated across concurrent projects — this is a portfolio-level failure mode a single-project view cannot see.
 4. **Assemble the executive report** using `../../project-management/skills/senior-pm/assets/executive_report_template.md`, citing KPI definitions from `../../project-management/skills/senior-pm/references/portfolio-kpis.md`.
 5. **Publish to the PMO Confluence hub**, following the space pattern in `../../project-management/skills/confluence-expert/references/space-architecture-patterns.md`.
@@ -208,11 +210,11 @@ No scripts — relies on SKILL.md routing plus reference files:
 # monthly-pmo-review.sh
 MONTH=$(date +%Y-%m)
 
-python ../../project-management/skills/senior-pm/scripts/project_health_dashboard.py portfolio_$MONTH.json > dashboard.txt
-python ../../project-management/skills/senior-pm/scripts/risk_matrix_analyzer.py risks_$MONTH.json > risks.txt
-python ../../project-management/skills/senior-pm/scripts/resource_capacity_planner.py resources_$MONTH.json > capacity.txt
+python ../../project-management/skills/senior-pm/scripts/project_health_dashboard.py portfolio_$MONTH.json --format json > dashboard.json
+python ../../project-management/skills/senior-pm/scripts/risk_matrix_analyzer.py risks_$MONTH.json --format json > risks.json
+python ../../project-management/skills/senior-pm/scripts/resource_capacity_planner.py resources_$MONTH.json --format json > capacity.json
 
-cat dashboard.txt risks.txt capacity.txt
+cat dashboard.json risks.json capacity.json
 # Feed into executive_report_template.md, then draft the leadership update
 # via team-communications and publish through confluence-expert templates.
 ```
