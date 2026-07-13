@@ -57,8 +57,8 @@ The cs-super-pmo-agent does not replace cs-project-manager. Use cs-project-manag
 
 **Python Tools:**
 
-1. **Sprint Health Scorer** — `../../project-management/skills/scrum-master/scripts/sprint_health_scorer.py` — aggregate across teams to spot systemic (not just single-team) delivery risk
-2. **Velocity Analyzer** — `../../project-management/skills/scrum-master/scripts/velocity_analyzer.py` — cross-team velocity trends feeding portfolio capacity planning
+1. **Sprint Health Scorer** — `../../project-management/skills/scrum-master/scripts/sprint_health_scorer.py` — both tools parse a flat `sprints` list with no team identifier, so mixing multiple teams' sprints into one input file corrupts trend/volatility calculations. **Run once per team**, then summarize the per-team results — don't feed cross-team sprint data into one invocation.
+2. **Velocity Analyzer** — `../../project-management/skills/scrum-master/scripts/velocity_analyzer.py` — same per-team constraint as above; use the per-team outputs to spot systemic (not just single-team) delivery risk when summarized together.
 
 **Knowledge Bases:**
 
@@ -88,7 +88,7 @@ The cs-super-pmo-agent does not replace cs-project-manager. Use cs-project-manag
 
 **Python Tools:**
 
-1. **Permission Audit Tool** — `../../project-management/skills/atlassian-admin/scripts/permission_audit_tool.py` — governance-required access review across all project spaces/boards
+1. **Permission Audit Tool** — `../../project-management/skills/atlassian-admin/scripts/permission_audit_tool.py` — audits Jira **permission schemes and grants only** (admin over-grants, direct user permissions, scheme inconsistencies). It does not audit Confluence space permissions or Jira board/filter sharing — a full governance access review needs separate manual checks for those, don't mark them reviewed based on this tool alone.
 
 ### Atlassian Templates
 
@@ -130,7 +130,7 @@ No scripts — relies on SKILL.md routing plus reference files:
    ```bash
    python ../../project-management/skills/senior-pm/scripts/project_health_dashboard.py portfolio_data.json --format json
    ```
-   - Read every entry in the JSON `project_scores` array, not just the text summary's top 5.
+   - The JSON `project_scores` array includes every project regardless of status — completed, cancelled, and on-hold projects are not filtered out (only the text summary's RAG/intervention stats are pre-scoped to active projects). Exclude entries whose `status` maps to completed/cancelled/on_hold before treating the list as "current" for the executive report.
 2. **Aggregate risk exposure** and rank by the tool's `risk_score`/`risk_level`, using `--format json` — the default text output's "top risks" section is hardcoded to the top 5, not 10:
    ```bash
    python ../../project-management/skills/senior-pm/scripts/risk_matrix_analyzer.py portfolio_risks.json --format json
@@ -245,7 +245,7 @@ cat dashboard.json risks.json capacity.json
 
 ## Related Agents
 
-- [cs-project-manager](cs-project-manager.md) — single-team sprint execution, Jira/Confluence configuration, retrospectives; hand off to this agent for anything requiring multi-project or executive-level context
+- [cs-project-manager](cs-project-manager.md) — single-team sprint execution, Jira/Confluence configuration, retrospectives; hand off *to cs-project-manager* when a request narrows to one team's tactical delivery work. Conversely, route requests *to this agent* when they span multiple projects or need executive-level framing.
 - [cs-ceo-advisor](../c-level/cs-ceo-advisor.md) — escalation target for portfolio decisions that require CEO-level trade-offs
 - [cs-engineering-lead](../engineering-team/cs-engineering-lead.md) — engineering-side counterpart for incident management and technical resourcing
 
