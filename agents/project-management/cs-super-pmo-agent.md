@@ -31,7 +31,7 @@ The cs-super-pmo-agent does not replace cs-project-manager. Use cs-project-manag
    - **Usage:** `python ../../project-management/skills/senior-pm/scripts/project_health_dashboard.py portfolio_data.json`
 
 2. **Risk Matrix Analyzer**
-   - **Purpose:** Probability-impact risk scoring with Expected Monetary Value (EMV) across programs
+   - **Purpose:** Probability-impact risk scoring (`risk_score`, `risk_level`) and portfolio risk exposure across programs. The tool does not compute Expected Monetary Value (EMV) or emit an `owner` field in its output — both must be read from the risk register input directly, or EMV calculated manually per `risk-management-framework.md` for risks the tool flags as critical/high.
    - **Path:** `../../project-management/skills/senior-pm/scripts/risk_matrix_analyzer.py`
    - **Usage:** `python ../../project-management/skills/senior-pm/scripts/risk_matrix_analyzer.py portfolio_risks.json`
 
@@ -100,7 +100,7 @@ The cs-super-pmo-agent does not replace cs-project-manager. Use cs-project-manag
 
 **Knowledge Bases:**
 
-- `../../project-management/skills/atlassian-templates/references/governance-framework.md` — steering committee cadence, gate criteria, escalation paths
+- `../../project-management/skills/atlassian-templates/references/governance-framework.md` — template lifecycle governance (ownership, approval, deprecation); use for the PMO's own Confluence template hygiene, not for steering-committee cadence
 
 ### Meeting Analyzer
 
@@ -130,11 +130,12 @@ No scripts — relies on SKILL.md routing plus reference files:
    ```bash
    python ../../project-management/skills/senior-pm/scripts/project_health_dashboard.py portfolio_data.json
    ```
-2. **Aggregate risk exposure** and rank by EMV:
+2. **Aggregate risk exposure** and rank by the tool's `risk_score`/`risk_level` output:
    ```bash
    python ../../project-management/skills/senior-pm/scripts/risk_matrix_analyzer.py portfolio_risks.json
    ```
-   - Flag any risk with EMV above threshold and no assigned owner.
+   - The tool's output does not include `owner` or a dollar-value EMV — cross-reference the top-ranked risks against the risk register input directly to check ownership, and calculate EMV manually per `risk-management-framework.md` (Probability × Financial Impact) only for risks flagged critical/high.
+   - Flag any critical/high risk with no assigned owner in the register.
 3. **Check resource posture** across all teams, not just one:
    ```bash
    python ../../project-management/skills/senior-pm/scripts/resource_capacity_planner.py all_teams.json
@@ -171,7 +172,7 @@ No scripts — relies on SKILL.md routing plus reference files:
 
 1. Collect transcripts from recent governance meetings (steering committee, program review, status calls).
 2. Run the meeting-analyzer workflow against `../../project-management/skills/meeting-analyzer/SKILL.md` to surface speaking-ratio imbalance, monologues, and unresolved-decision patterns.
-3. Compare findings against the cadence defined in `../../project-management/skills/atlassian-templates/references/governance-framework.md` — is the meeting's actual behavior matching its stated gate criteria and decision rights?
+3. Compare findings against the committee cadence and escalation authority matrix in `../../project-management/skills/senior-pm/references/risk-management-framework.md` ("Governance Integration" section) — is the meeting's actual behavior matching the stated review frequency and decision rights? (No dedicated steering-committee/gate-review reference exists yet in this domain; this is the closest documented cadence and escalation structure. `atlassian-templates/references/governance-framework.md` covers template lifecycle governance, not meeting governance.)
 4. If decisions are consistently deferred, recommend a structural fix (tighter agenda, pre-reads, decision-forcing format) rather than "have better meetings."
 5. Track the fix's effect over the next 2-3 cycles by re-running the analysis.
 
@@ -220,7 +221,8 @@ cat dashboard.txt risks.txt capacity.txt
 
 ```bash
 # 1. Point the meeting-analyzer skill at the last 3 steering committee transcripts
-# 2. Compare surfaced patterns against governance-framework.md gate criteria
+# 2. Compare surfaced patterns against the cadence/escalation matrix in
+#    risk-management-framework.md's "Governance Integration" section
 # 3. If a decision has been deferred 2+ cycles running, escalate via Workflow 2
 ```
 
@@ -228,7 +230,7 @@ cat dashboard.txt risks.txt capacity.txt
 
 **Portfolio Governance:**
 - **Decision Turnaround:** <3 days from escalation to leadership decision
-- **Risk Ownership:** 100% of top-10 EMV risks have a named owner and active mitigation
+- **Risk Ownership:** 100% of top-10 risks by `risk_score` (register-verified owner, since the analyzer output omits it) have a named owner and active mitigation
 - **Resourcing Conflicts:** Zero individuals sustained above 100% allocation across concurrent projects for more than one cycle
 
 **Meeting Effectiveness:**
