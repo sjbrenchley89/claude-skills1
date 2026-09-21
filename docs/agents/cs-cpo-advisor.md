@@ -8,7 +8,7 @@ description: "JTBD-driven CPO advisor for product vision, portfolio strategy, PM
 <div class="page-meta" markdown>
 <span class="meta-badge">:material-robot: Agent</span>
 <span class="meta-badge">:material-account-tie: C-Level Advisory</span>
-<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/agents/cs-cpo-advisor.md">Source</a></span>
+<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/agents/cs-cpo-advisor.md">Source</a></span>
 </div>
 
 
@@ -42,13 +42,13 @@ Pairs with `cs-cmo-advisor` (positioning ↔ product), `cs-cro-advisor` (win/los
 
 ### Knowledge Bases
 
-- [`references/product_vision.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cpo-advisor/references/product_vision.md) — vision design, North Star metrics, opportunity solution tree
-- [`references/portfolio_strategy.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cpo-advisor/references/portfolio_strategy.md) — 3-horizon, ROI vs strategic fit, kill criteria
-- [`references/pmf_framework.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cpo-advisor/references/pmf_framework.md) — Sean Ellis, retention, organic pull, what PMF actually looks like
+- [`references/product_strategy.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cpo-advisor/references/product_strategy.md) — vision design, North Star metrics, opportunity solution tree
+- [`references/product_org_design.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cpo-advisor/references/product_org_design.md) — 3-horizon, ROI vs strategic fit, kill criteria
+- [`references/pmf_playbook.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cpo-advisor/references/pmf_playbook.md) — Sean Ellis, retention, organic pull, what PMF actually looks like
 
 ### Adjacent Execution
 
-- [`product-team/product-manager-toolkit`](https://github.com/alirezarezvani/claude-skills/tree/main/../product-team/product-manager-toolkit) — RICE, OKR cascade, user stories
+- [`skills/product-manager-toolkit`](https://github.com/alirezarezvani/claude-skills/tree/main/product-team/skills/product-manager-toolkit) — RICE, OKR cascade, user stories
 
 ## Workflows
 
@@ -99,7 +99,7 @@ python ../../skills/cpo-advisor/scripts/pmf_scorer.py
 echo "✂️  CPO Portfolio Audit"
 python ../../skills/cpo-advisor/scripts/portfolio_analyzer.py
 python ../../skills/cpo-advisor/scripts/pmf_scorer.py
-echo "Pair with RICE: python ../../../product-team/product-manager-toolkit/scripts/rice_prioritizer.py"
+echo "Pair with RICE: python ../../../product-team/skills/product-manager-toolkit/scripts/rice_prioritizer.py"
 ```
 
 ## Success Metrics
@@ -114,13 +114,13 @@ echo "Pair with RICE: python ../../../product-team/product-manager-toolkit/scrip
 
 - [cs-cmo-advisor](cs-cmo-advisor.md) — positioning alignment
 - [cs-cro-advisor](cs-cro-advisor.md) — win/loss feedback
-- [cs-product-manager](https://github.com/alirezarezvani/claude-skills/tree/main/../agents/product/cs-product-manager.md) — execution
-- [cs-product-strategist](https://github.com/alirezarezvani/claude-skills/tree/main/../agents/product/cs-product-strategist.md) — OKR cascade
+- [cs-product-manager](https://github.com/alirezarezvani/claude-skills/tree/main/agents/product/cs-product-manager.md) — execution
+- [cs-product-strategist](https://github.com/alirezarezvani/claude-skills/tree/main/agents/product/cs-product-strategist.md) — OKR cascade
 
 ## References
 
 - Skill: [../../skills/cpo-advisor/SKILL.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cpo-advisor/SKILL.md)
-- Voice spec: [../references/persona-voices.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/references/persona-voices.md)
+- Voice spec: [../references/persona-voices.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/references/persona-voices.md)
 
 ---
 

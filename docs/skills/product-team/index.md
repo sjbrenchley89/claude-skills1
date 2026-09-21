@@ -53,11 +53,11 @@ description: "17 product skills — product management agent skill and Claude Co
 
     Essential tools and frameworks for modern product management, from discovery to delivery.
 
--   **[Product Team Skills](product-skills.md)**
+-   **[Product Team — Domain Orchestrator & Discovery Loop](product-skills.md)**
 
     ---
 
-    8 production-ready product skills covering product management, UX/UI design, and SaaS development.
+    This orchestrator does two jobs. Routing: fork context, classify a product inquiry
 
 -   **[Product Strategist](product-strategist.md)**
 

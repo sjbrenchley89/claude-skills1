@@ -1,6 +1,6 @@
 ---
 title: "/cs:brief — One-Page Strategy Brief — Agent Skill for Executives"
-description: "/cs:brief <topic> — Generate a one-page strategy brief from an office-hours intake. First step in the strategic sprint pipeline. Agent skill for Claude Code, Codex CLI, Gemini CLI, OpenClaw."
+description: "/cs:brief <topic> — Generate a one-page strategy brief from an office-hours intake. First step in the strategic sprint pipeline. Use when a strategic. Agent skill for Claude Code, Codex CLI, Gemini CLI, OpenClaw."
 ---
 
 # /cs:brief — One-Page Strategy Brief
@@ -8,7 +8,7 @@ description: "/cs:brief <topic> — Generate a one-page strategy brief from an o
 <div class="page-meta" markdown>
 <span class="meta-badge">:material-account-tie: C-Level Advisory</span>
 <span class="meta-badge">:material-identifier: `brief`</span>
-<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/skills/brief/SKILL.md">Source</a></span>
+<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/skills/brief/SKILL.md">Source</a></span>
 </div>
 
 <div class="install-banner" markdown>
@@ -79,6 +79,11 @@ A single Markdown file under `~/.claude/briefs/YYYY-MM-DD-<slug>.md` with this s
 - [ ] cs-coo-advisor
 - [ ] cs-chro-advisor
 - [ ] cs-ciso-advisor
+- [ ] cs-general-counsel-advisor
+- [ ] cs-cdo-advisor
+- [ ] cs-caio-advisor
+- [ ] cs-cco-advisor
+- [ ] cs-vpe-advisor
 - [ ] cs-chief-of-staff
 
 ## Success Criteria
@@ -116,7 +121,7 @@ This is also the **artifact handoff** — the next command consumes this file, n
 
 ## Related
 
-- Agent: [`cs-chief-of-staff`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/agents/cs-chief-of-staff.md)
+- Agent: [`cs-chief-of-staff`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/agents/cs-chief-of-staff.md)
 - Skills: [`context-engine`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/context-engine/SKILL.md), [`board-meeting`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/board-meeting/SKILL.md)
 
 ---

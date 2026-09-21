@@ -8,7 +8,7 @@ description: "Pipeline-paranoid CRO advisor for revenue forecasting, sales motio
 <div class="page-meta" markdown>
 <span class="meta-badge">:material-robot: Agent</span>
 <span class="meta-badge">:material-account-tie: C-Level Advisory</span>
-<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/agents/cs-cro-advisor.md">Source</a></span>
+<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/agents/cs-cro-advisor.md">Source</a></span>
 </div>
 
 
@@ -42,9 +42,9 @@ Pairs with `cs-cfo-advisor` (revenue → cash conversion), `cs-cmo-advisor` (pip
 
 ### Knowledge Bases
 
-- [`references/revenue_operations.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cro-advisor/references/revenue_operations.md) — pipeline cadence, win/loss process, forecasting hygiene
-- [`references/sales_motion.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cro-advisor/references/sales_motion.md) — PLG vs sales-led, hiring profiles, ramp curves
-- [`references/retention_expansion.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cro-advisor/references/retention_expansion.md) — NRR levers, customer success cadence, expansion plays
+- [`references/sales_playbook.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cro-advisor/references/sales_playbook.md) — pipeline cadence, win/loss process, forecasting hygiene
+- [`references/pricing_strategy.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cro-advisor/references/pricing_strategy.md) — PLG vs sales-led, hiring profiles, ramp curves
+- [`references/nrr_playbook.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cro-advisor/references/nrr_playbook.md) — NRR levers, customer success cadence, expansion plays
 
 ## Workflows
 
@@ -112,12 +112,12 @@ echo "Pipeline coverage and retention dashboard ready."
 - [cs-cfo-advisor](cs-cfo-advisor.md) — revenue → cash conversion
 - [cs-cmo-advisor](cs-cmo-advisor.md) — pipeline contribution
 - [cs-cpo-advisor](cs-cpo-advisor.md) — product gaps in win/loss
-- [cs-growth-strategist](https://github.com/alirezarezvani/claude-skills/tree/main/../agents/business-growth/cs-growth-strategist.md) — execution
+- [cs-growth-strategist](https://github.com/alirezarezvani/claude-skills/tree/main/agents/business-growth/cs-growth-strategist.md) — execution
 
 ## References
 
 - Skill: [../../skills/cro-advisor/SKILL.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cro-advisor/SKILL.md)
-- Voice spec: [../references/persona-voices.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/references/persona-voices.md)
+- Voice spec: [../references/persona-voices.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/references/persona-voices.md)
 
 ---
 

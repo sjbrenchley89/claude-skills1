@@ -1,6 +1,6 @@
 ---
 name: "spawn"
-description: "Launch N parallel subagents in isolated git worktrees to compete on the session task."
+description: "Launch N parallel subagents in isolated git worktrees to compete on the session task. Use when the user runs /hub:spawn or asks to start the competing agents for an initialized AgentHub session."
 command: /hub:spawn
 ---
 
@@ -19,7 +19,7 @@ Spawn N subagents that work on the same task in parallel, each in an isolated gi
 
 ## Templates
 
-When `--template <name>` is provided, use the dispatch prompt from `references/agent-templates.md` instead of the default prompt below. Available templates:
+When `--template <name>` is provided, use the dispatch prompt from `../agenthub/references/agent-templates.md` instead of the default prompt below. Available templates:
 
 | Template | Pattern | Use Case |
 |----------|---------|----------|
@@ -79,5 +79,5 @@ python {skill_path}/scripts/session_manager.py --update {session-id} --state run
 Tell the user:
 - {N} agents launched in parallel
 - Each working in an isolated worktree
-- Monitor with `/hub:status`
+- Monitor with `/hub:hub-status`
 - Evaluate when done with `/hub:eval`

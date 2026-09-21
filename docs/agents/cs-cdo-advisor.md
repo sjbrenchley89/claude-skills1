@@ -8,7 +8,7 @@ description: "Decision-driven Chief Data Officer advisor for AI training data ri
 <div class="page-meta" markdown>
 <span class="meta-badge">:material-robot: Agent</span>
 <span class="meta-badge">:material-account-tie: C-Level Advisory</span>
-<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/agents/cs-cdo-advisor.md">Source</a></span>
+<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/agents/cs-cdo-advisor.md">Source</a></span>
 </div>
 
 
@@ -107,7 +107,7 @@ python ../../skills/chief-data-officer-advisor/scripts/data_asset_valuator.py co
 **Goal:** Sequence the next 18 months of data hires aligned to business decisions.
 
 1. List top 5 decisions the business can't make today due to missing data/analysis
-2. Map each decision to the role that unblocks it (see references/data_team_org_evolution.md)
+2. Map each decision to the role that unblocks it (see ../../skills/chief-data-officer-advisor/references/data_team_org_evolution.md)
 3. Sequence hires (one at a time, ramp before next)
 4. Cross-check with cs-chro-advisor on comp bands + leveling
 5. Identify centralize-vs-embed trigger date
@@ -147,7 +147,7 @@ echo "Kill criteria + checkpoint dates in each output."
 
 ## Related Agents
 
-- [cs-cto-advisor](https://github.com/alirezarezvani/claude-skills/tree/main/../agents/c-level/cs-cto-advisor.md) — architecture capacity
+- [cs-cto-advisor](https://github.com/alirezarezvani/claude-skills/tree/main/agents/c-level/cs-cto-advisor.md) — architecture capacity
 - [cs-ciso-advisor](cs-ciso-advisor.md) — data security, threat modeling for productized data
 - [cs-cpo-advisor](cs-cpo-advisor.md) — product strategy (when data becomes product)
 - [cs-general-counsel-advisor](cs-general-counsel-advisor.md) — contractual constraints, DPA, training-rights
@@ -157,8 +157,8 @@ echo "Kill criteria + checkpoint dates in each output."
 ## References
 
 - Skill: [../../skills/chief-data-officer-advisor/SKILL.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/chief-data-officer-advisor/SKILL.md)
-- Voice spec: [../references/persona-voices.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/references/persona-voices.md)
-- Sibling command: [`/cs:cdo-review`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/skills/cdo-review/SKILL.md)
+- Voice spec: [../references/persona-voices.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/references/persona-voices.md)
+- Sibling command: [`/cs:cdo-review`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/skills/cdo-review/SKILL.md)
 
 ---
 

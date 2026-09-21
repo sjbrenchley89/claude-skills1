@@ -58,7 +58,7 @@ SKILL_DOMAINS = {
     },
     "productivity": {
         "category": "productivity",
-        "description": "Personal-productivity skills - capture, email, reflect"
+        "description": "Personal-productivity skills - capture, email, reflect, handoff, andreessen, roast, weekly-review, deep-work, meetings"
     },
     "marketing": {
         "category": "marketing",
@@ -75,6 +75,22 @@ SKILL_DOMAINS = {
     "commercial": {
         "category": "commercial",
         "description": "Per-deal-and-packaging Commercial skills (v2.8.0): pricing strategy, deal desk, partnerships, channel economics, commercial policy, RFP responder, commercial forecaster"
+    },
+    "research-ops": {
+        "category": "research-ops",
+        "description": "Enterprise Research Operations skills (v2.9.0): clinical study design, R&D program finance, market research methodology, product/user research"
+    },
+    "markdown-html": {
+        "category": "documentation",
+        "description": "Markdown-to-HTML converter (v2.10.0 foundation): orchestrator (context: fork, deterministic doctype classifier, refuses < 100 lines per Shihipar) + design-system (one-time onboarding wizard with WCAG-AA-validated 12-token palette, project > global > defaults precedence). Converter sub-skills (md-document, md-review, md-slides) land in v2.10.1."
+    },
+    "compliance-os": {
+        "category": "compliance",
+        "description": "Compliance-OS skills: ISO 13485 / ISO 27001 / SOC 2 / GDPR / FDA QSR / EU AI Act audit-prep + compliance-readiness orchestrator"
+    },
+    "agent-launcher": {
+        "category": "agent-development",
+        "description": "Claude Managed Agent launcher (unreleased, post-v2.11.2): session-goal orchestrator (context: fork) + interview + stage-launch (BYOK curl) + grade-iterate (bounded outcome loop) + run-without-you (cron deployment loop) + wrap-up. Re-implements anthropics/launch-your-agent (Apache-2.0)."
     }
 }
 

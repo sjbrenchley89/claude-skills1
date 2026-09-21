@@ -1,6 +1,6 @@
 ---
 title: "/cs:cross-eval — Multi-Model Consensus — Agent Skill for Executives"
-description: "/cs:cross-eval <memo> — Multi-model consensus on a board memo or strategy brief. Claude + Codex + Gemini cross-review with graceful degradation."
+description: "/cs:cross-eval <memo> — Multi-model consensus on a board memo or strategy brief. Claude + Codex + Gemini cross-review with graceful degradation. Use."
 ---
 
 # /cs:cross-eval — Multi-Model Consensus
@@ -8,7 +8,7 @@ description: "/cs:cross-eval <memo> — Multi-model consensus on a board memo or
 <div class="page-meta" markdown>
 <span class="meta-badge">:material-account-tie: C-Level Advisory</span>
 <span class="meta-badge">:material-identifier: `cross-eval`</span>
-<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/skills/cross-eval/SKILL.md">Source</a></span>
+<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/skills/cross-eval/SKILL.md">Source</a></span>
 </div>
 
 <div class="install-banner" markdown>

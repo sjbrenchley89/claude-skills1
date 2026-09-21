@@ -1,13 +1,13 @@
 ---
 title: "Slash Commands — AI Coding Agent Commands & Codex Shortcuts"
-description: "69 slash commands for Claude Code, Codex CLI, and Gemini CLI — sprint planning, tech debt analysis, PRDs, OKRs, and more."
+description: "124 slash commands for Claude Code, Codex CLI, and Gemini CLI — sprint planning, tech debt analysis, PRDs, OKRs, and more."
 ---
 
 <div class="domain-header" markdown>
 
 # :material-console: Slash Commands
 
-<p class="domain-count">69 commands for quick access to common operations</p>
+<p class="domain-count">124 commands for quick access to common operations</p>
 
 </div>
 
@@ -48,6 +48,36 @@ description: "69 slash commands for Claude Code, Codex CLI, and Gemini CLI — s
     ---
 
     Command: /cs:aeo action args
+
+-   :material-console:{ .lg .middle } **[`/cs-backend-review`](cs-backend-review.md)**
+
+    ---
+
+    Use the cs-backend-engineer agent (uses context: fork) to handle this inquiry:
+
+-   :material-console:{ .lg .middle } **[`/cs-engineer-grill`](cs-engineer-grill.md)**
+
+    ---
+
+    Walk the user through the Matt Pocock forcing-question discipline before they lock any engineering decision. This is ...
+
+-   :material-console:{ .lg .middle } **[`/cs-frontend-review`](cs-frontend-review.md)**
+
+    ---
+
+    Use the cs-frontend-engineer agent (uses context: fork) to handle this inquiry:
+
+-   :material-console:{ .lg .middle } **[`/cs-fullstack-review`](cs-fullstack-review.md)**
+
+    ---
+
+    Use the cs-fullstack-engineer agent (which uses context: fork to keep the parent thread clean) to handle this inquiry:
+
+-   :material-console:{ .lg .middle } **[`/cs-webinar`](cs-webinar.md)**
+
+    ---
+
+    Command: /cs:webinar mode args
 
 -   :material-console:{ .lg .middle } **[`/financial-health`](financial-health.md)**
 
@@ -113,7 +143,7 @@ description: "69 slash commands for Claude Code, Codex CLI, and Gemini CLI — s
 
     ---
 
-    Generate a concise product requirements document for a feature, initiative, or problem statement.
+    Generate a concise, evidence-gated product requirements document for $ARGUMENTS.
 
 -   :material-console:{ .lg .middle } **[`/project-health`](project-health.md)**
 
@@ -161,7 +191,7 @@ description: "69 slash commands for Claude Code, Codex CLI, and Gemini CLI — s
 
     ---
 
-    Create a sprint plan with prioritized stories and capacity guardrails.
+    Create a sprint plan for $ARGUMENTS with explicit capacity math, a carry-over check, and a definition-of-ready gate. ...
 
 -   :material-console:{ .lg .middle } **[`/tc`](tc.md)**
 
@@ -173,7 +203,7 @@ description: "69 slash commands for Claude Code, Codex CLI, and Gemini CLI — s
 
     ---
 
-    Generate tests, analyze coverage, and validate test quality using the TDD Guide skill.
+    Drive a test-first workflow for $ARGUMENTS using the TDD Guide skill. The first word of $ARGUMENTS selects the mode (...
 
 -   :material-console:{ .lg .middle } **[`/tech-debt`](tech-debt.md)**
 
@@ -217,11 +247,41 @@ description: "69 slash commands for Claude Code, Codex CLI, and Gemini CLI — s
 
     Ask the wiki a question. The librarian reads index.md first, picks relevant pages across categories, synthesizes an a...
 
+-   :material-console:{ .lg .middle } **[`/cs-harness`](cs-harness.md)**
+
+    ---
+
+    Parse $ARGUMENTS: the first token is the domain (one of the 18 manifest names under
+
+-   :material-console:{ .lg .middle } **[`/cs-memory`](cs-memory.md)**
+
+    ---
+
+    Argument: $ARGUMENTS (default: status)
+
+-   :material-console:{ .lg .middle } **[`/cs-book-to-plugin`](cs-book-to-plugin.md)**
+
+    ---
+
+    Command: /cs:book-to-plugin <compiled-skill-dir> --domain <domain> --rights <basis>
+
+-   :material-console:{ .lg .middle } **[`/cs-book-to-skill`](cs-book-to-skill.md)**
+
+    ---
+
+    Command: /cs:book-to-skill <path|folder|glob>... skill-name-slug
+
 -   :material-console:{ .lg .middle } **[`/cs-caveman`](cs-caveman.md)**
 
     ---
 
     Command: /cs:caveman
+
+-   :material-console:{ .lg .middle } **[`/cs-claude-coach`](cs-claude-coach.md)**
+
+    ---
+
+    Activates the claude-coach skill. From this point on, the conversation gains:
 
 -   :material-console:{ .lg .middle } **[`/cs-grill-me`](cs-grill-me.md)**
 
@@ -241,17 +301,125 @@ description: "69 slash commands for Claude Code, Codex CLI, and Gemini CLI — s
 
     Command: /cs:handoff <next-session-focus>
 
+-   :material-console:{ .lg .middle } **[`/cs-human-gate`](cs-human-gate.md)**
+
+    ---
+
+    Command: /cs:human-gate <artifact> step
+
+-   :material-console:{ .lg .middle } **[`/cs-forgetting-audit`](cs-forgetting-audit.md)**
+
+    ---
+
+    The short pass. Skip the cost and architecture work; answer one question about
+
+-   :material-console:{ .lg .middle } **[`/cs-memory-engineering`](cs-memory-engineering.md)**
+
+    ---
+
+    Run the memory-engineering pass on $ARGUMENTS.
+
+-   :material-console:{ .lg .middle } **[`/cs-skill-doctor`](cs-skill-doctor.md)**
+
+    ---
+
+    Run the skill-doctor pass with $ARGUMENTS (pass any --repo, --days,
+
+-   :material-console:{ .lg .middle } **[`/skillopt-sleep`](skillopt-sleep.md)**
+
+    ---
+
+    You are driving SkillOpt-Sleep: a tool that lets this user's Claude agent
+
+-   :material-console:{ .lg .middle } **[`/cs-scrape`](cs-scrape.md)**
+
+    ---
+
+    Run a gated extraction pipeline for $ARGUMENTS using skills/universal-scraping-architect/SKILL.md.
+
+-   :material-console:{ .lg .middle } **[`/cs-workflow-build`](cs-workflow-build.md)**
+
+    ---
+
+    Command: /cs:workflow-build <task-description>
+
 -   :material-console:{ .lg .middle } **[`/cs-write-a-skill`](cs-write-a-skill.md)**
 
     ---
 
     Command: /cs:write-a-skill <name-or-description>
 
+-   :material-console:{ .lg .middle } **[`/cs-grill-product`](cs-grill-product.md)**
+
+    ---
+
+    Interrogate this plan — do not execute anything yet:
+
+-   :material-console:{ .lg .middle } **[`/cs-product-loop`](cs-product-loop.md)**
+
+    ---
+
+    Inputs (defaults: discoverylog.json and ost.json in the workspace; shapes in
+
+-   :material-console:{ .lg .middle } **[`/cs-product`](cs-product.md)**
+
+    ---
+
+    Route this inquiry through the product-skills orchestrator:
+
+-   :material-console:{ .lg .middle } **[`/cs-grill-pm`](cs-grill-pm.md)**
+
+    ---
+
+    Interrogate this plan — do not execute anything yet:
+
+-   :material-console:{ .lg .middle } **[`/cs-pm-loop`](cs-pm-loop.md)**
+
+    ---
+
+    Goal:
+
+-   :material-console:{ .lg .middle } **[`/cs-pm`](cs-pm.md)**
+
+    ---
+
+    Route this inquiry through the pm-skills orchestrator:
+
+-   :material-console:{ .lg .middle } **[`/cs-arquiteto`](cs-arquiteto.md)**
+
+    ---
+
+    Command: /cs:arquiteto
+
+-   :material-console:{ .lg .middle } **[`/cs-andreessen`](cs-andreessen.md)**
+
+    ---
+
+    Command: /cs:andreessen
+
+-   :material-console:{ .lg .middle } **[`/cs-pmf-check`](cs-pmf-check.md)**
+
+    ---
+
+    Command: /cs:pmf-check
+
 -   :material-console:{ .lg .middle } **[`/cs-capture`](cs-capture.md)**
 
     ---
 
     Command: /cs:capture <dump-text-or-path>
+
+-   :material-console:{ .lg .middle } **[`/cs-deep-work`](cs-deep-work.md)**
+
+    ---
+
+    Command: /cs:deep-work today's task list
+
+-   :material-console:{ .lg .middle } **[`/cs-time-block`](cs-time-block.md)**
+
+    ---
+
+    Command: /cs:time-block task list + start/end
 
 -   :material-console:{ .lg .middle } **[`/cs-inbox-setup`](cs-inbox-setup.md)**
 
@@ -265,17 +433,59 @@ description: "69 slash commands for Claude Code, Codex CLI, and Gemini CLI — s
 
     Command: /cs:inbox-triage
 
+-   :material-console:{ .lg .middle } **[`/cs-fable-goal`](cs-fable-goal.md)**
+
+    ---
+
+    Command: /cs:fable-goal <ramble>
+
+-   :material-console:{ .lg .middle } **[`/cs-handoff-setup`](cs-handoff-setup.md)**
+
+    ---
+
+    Configure the handoff skill. Walks 5 questions (plus 1-2 optional) and writes the config. Re-run any time.
+
+-   :material-console:{ .lg .middle } **[`/cs-meeting-actions`](cs-meeting-actions.md)**
+
+    ---
+
+    Command: /cs:meeting-actions notes file or pasted notes
+
+-   :material-console:{ .lg .middle } **[`/cs-meeting-prep`](cs-meeting-prep.md)**
+
+    ---
+
+    Command: /cs:meeting-prep the meeting
+
 -   :material-console:{ .lg .middle } **[`/cs-reflect`](cs-reflect.md)**
 
     ---
 
     Command: /cs:reflect
 
+-   :material-console:{ .lg .middle } **[`/cs-roast`](cs-roast.md)**
+
+    ---
+
+    Command: /cs:roast the idea
+
+-   :material-console:{ .lg .middle } **[`/cs-weekly-review`](cs-weekly-review.md)**
+
+    ---
+
+    Command: /cs:weekly-review directory or notes
+
 -   :material-console:{ .lg .middle } **[`/cs-landing`](cs-landing.md)**
 
     ---
 
     Command: /cs:landing <product-or-brief>
+
+-   :material-console:{ .lg .middle } **[`/cs-deep-research`](cs-deep-research.md)**
+
+    ---
+
+    Command: /cs:deep-research <question>
 
 -   :material-console:{ .lg .middle } **[`/cs-dossier`](cs-dossier.md)**
 
@@ -426,5 +636,125 @@ description: "69 slash commands for Claude Code, Codex CLI, and Gemini CLI — s
     ---
 
     Run the rfp-responder skill on this input:
+
+-   :material-console:{ .lg .middle } **[`/cs-clinical-research`](cs-clinical-research.md)**
+
+    ---
+
+    Run the clinical-research skill on this input:
+
+-   :material-console:{ .lg .middle } **[`/cs-grill-research-ops`](cs-grill-research-ops.md)**
+
+    ---
+
+    Apply Matt Pocock's grill-with-docs discipline to this plan / problem:
+
+-   :material-console:{ .lg .middle } **[`/cs-market-research`](cs-market-research.md)**
+
+    ---
+
+    Run the market-research skill on this input:
+
+-   :material-console:{ .lg .middle } **[`/cs-product-research`](cs-product-research.md)**
+
+    ---
+
+    Run the product-research skill on this input:
+
+-   :material-console:{ .lg .middle } **[`/cs-research-finance`](cs-research-finance.md)**
+
+    ---
+
+    Run the research-finance skill on this input:
+
+-   :material-console:{ .lg .middle } **[`/cs-research-ops`](cs-research-ops.md)**
+
+    ---
+
+    Route this inquiry through the research-ops-skills orchestrator:
+
+-   :material-console:{ .lg .middle } **[`/cs-design-system`](cs-design-system.md)**
+
+    ---
+
+    Run the design-system wizard:
+
+-   :material-console:{ .lg .middle } **[`/cs-grill-markdown-html`](cs-grill-markdown-html.md)**
+
+    ---
+
+    Walk the user through 5 forcing questions before routing to the converter. One question per turn, with a recommended ...
+
+-   :material-console:{ .lg .middle } **[`/cs-markdown-html`](cs-markdown-html.md)**
+
+    ---
+
+    Route this conversion through the markdown-html-orchestrator skill:
+
+-   :material-console:{ .lg .middle } **[`/cs-md-document`](cs-md-document.md)**
+
+    ---
+
+    Convert the markdown at $ARGUMENTS into a single-file interactive HTML document.
+
+-   :material-console:{ .lg .middle } **[`/cs-md-review`](cs-md-review.md)**
+
+    ---
+
+    Convert the review markdown at $ARGUMENTS into a single-file 2-column HTML review.
+
+-   :material-console:{ .lg .middle } **[`/cs-md-slides`](cs-md-slides.md)**
+
+    ---
+
+    Convert the markdown deck at $ARGUMENTS into a single-file interactive HTML presentation.
+
+-   :material-console:{ .lg .middle } **[`/cs-goal`](cs-goal.md)**
+
+    ---
+
+    The goal is one sentence for one agent. It selects the phase and the loop shape.
+
+-   :material-console:{ .lg .middle } **[`/cs-grade`](cs-grade.md)**
+
+    ---
+
+    Run the grade-iterate skill.
+
+-   :material-console:{ .lg .middle } **[`/cs-grill-agent-launcher`](cs-grill-agent-launcher.md)**
+
+    ---
+
+    Grill the current goal's phase using its SKILL.md "Forcing-question library".
+
+-   :material-console:{ .lg .middle } **[`/cs-interview`](cs-interview.md)**
+
+    ---
+
+    Run the interview skill.
+
+-   :material-console:{ .lg .middle } **[`/cs-launch`](cs-launch.md)**
+
+    ---
+
+    Route through the agent-launcher-orchestrator skill.
+
+-   :material-console:{ .lg .middle } **[`/cs-run-without-you`](cs-run-without-you.md)**
+
+    ---
+
+    Run the run-without-you skill.
+
+-   :material-console:{ .lg .middle } **[`/cs-stage-launch`](cs-stage-launch.md)**
+
+    ---
+
+    Run the stage-launch skill.
+
+-   :material-console:{ .lg .middle } **[`/cs-wrap-up`](cs-wrap-up.md)**
+
+    ---
+
+    Run the wrap-up skill.
 
 </div>

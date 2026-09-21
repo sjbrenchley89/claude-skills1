@@ -1,13 +1,13 @@
 ---
 title: "Engineering - Core Skills — Agent Skills & Codex Plugins"
-description: "51 engineering - core skills — engineering agent skill and Claude Code plugin for code generation, DevOps, architecture, and testing. Works with Claude Code, Codex CLI, Gemini CLI, and OpenClaw."
+description: "53 engineering - core skills — engineering agent skill and Claude Code plugin for code generation, DevOps, architecture, and testing. Works with Claude Code, Codex CLI, Gemini CLI, and OpenClaw."
 ---
 
 <div class="domain-header" markdown>
 
 # :material-code-braces: Engineering - Core
 
-<p class="domain-count">51 skills in this domain</p>
+<p class="domain-count">53 skills in this domain</p>
 
 </div>
 
@@ -59,11 +59,17 @@ description: "51 engineering - core skills — engineering agent skill and Claud
 
     Tier: POWERFUL
 
+-   **[Embedded / IoT Mentor](embedded-iot-mentor.md)**
+
+    ---
+
+    Act as an experienced embedded-systems and IoT mentor. Guide from idea to a working breadboard MVP first — later stag...
+
 -   **[Engineering Team Skills](engineering-skills.md)**
 
     ---
 
-    23 production-ready engineering skills organized into core engineering, AI/ML/Data, and specialized tools.
+    32 production-ready engineering skills organized into core engineering, security, AI/ML/Data, and specialized tools.
 
 -   **[Epic Design Skill](epic-design.md)**
 
@@ -94,6 +100,12 @@ description: "51 engineering - core skills — engineering agent skill and Claud
     ---
 
     Expert guidance and automation for Microsoft 365 Global Administrators managing tenant setup, user lifecycle, securit...
+
+-   **[Named-Persona Adversarial Review](named-persona-adversarial-review.md)**
+
+    ---
+
+    > TL;DR: Abstract roles find abstract problems. Named engineers with documented, sourced philosophies find problems y...
 
 -   **[Red Team](red-team.md)**
 
@@ -165,7 +177,7 @@ description: "51 engineering - core skills — engineering agent skill and Claud
 
     ---
 
-    Prompt engineering patterns, LLM evaluation frameworks, and agentic system design.
+    Eval-driven prompt engineering, RAG quality measurement, and agent workflow validation. Everything here is model-agno...
 
 -   **[Senior QA Engineer](senior-qa.md)**
 
@@ -179,11 +191,11 @@ description: "51 engineering - core skills — engineering agent skill and Claud
 
     Complete toolkit for Security Operations including vulnerability management, compliance verification, secure coding p...
 
--   **[Senior Security Engineer](senior-security.md)**
+-   **[Senior Security Engineer — Threat Modeling + Security Router](senior-security.md)**
 
     ---
 
-    Security engineering tools for threat modeling, vulnerability analysis, secure architecture design, and penetration t...
+    This skill does exactly one job itself — STRIDE/DREAD threat modeling (plus a quick secret scan) — and routes every o...
 
 -   **[Stripe Integration Expert](stripe-integration-expert.md)**
 

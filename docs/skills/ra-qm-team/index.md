@@ -1,13 +1,13 @@
 ---
 title: "Regulatory & Quality Skills — Agent Skills & Codex Plugins"
-description: "18 regulatory & quality skills — regulatory and quality management agent skill for ISO 13485, MDR, FDA, and GDPR compliance. Works with Claude Code, Codex CLI, Gemini CLI, and OpenClaw."
+description: "19 regulatory & quality skills — regulatory and quality management agent skill for ISO 13485, MDR, FDA, and GDPR compliance. Works with Claude Code, Codex CLI, Gemini CLI, and OpenClaw."
 ---
 
 <div class="domain-header" markdown>
 
 # :material-shield-check-outline: Regulatory & Quality
 
-<p class="domain-count">18 skills in this domain</p>
+<p class="domain-count">19 skills in this domain</p>
 
 </div>
 
@@ -16,6 +16,12 @@ description: "18 regulatory & quality skills — regulatory and quality manageme
 </div>
 
 <div class="grid cards" markdown>
+
+-   **[Agent Decision Receipts](agent-decision-receipts.md)**
+
+    ---
+
+    A log says an action happened. A receipt is tamper-evident: it records who, what, and under which policy, and it is s...
 
 -   **[CAPA Officer](capa-officer.md)**
 
@@ -33,7 +39,7 @@ description: "18 regulatory & quality skills — regulatory and quality manageme
 
     ---
 
-    FDA regulatory consulting for medical device manufacturers covering submission pathways, Quality System Regulation (Q...
+    FDA regulatory consulting for medical device manufacturers covering submission pathways, the Quality Management Syste...
 
 -   **[GDPR/DSGVO Expert](gdpr-dsgvo-expert.md)**
 
@@ -89,11 +95,11 @@ description: "18 regulatory & quality skills — regulatory and quality manageme
 
     ISO 13485:2016 Quality Management System implementation, maintenance, and certification support for medical device or...
 
--   **[Regulatory Affairs & Quality Management Skills](ra-qm-skills.md)**
+-   **[Regulatory Affairs & Quality Management Skills — Router](ra-qm-skills.md)**
 
     ---
 
-    12 production-ready compliance skills for HealthTech and MedTech organizations.
+    This plugin bundles 15 compliance skills for HealthTech/MedTech organizations (this router is the 16th folder under r...
 
 -   **[Head of Regulatory Affairs](regulatory-affairs-head.md)**
 

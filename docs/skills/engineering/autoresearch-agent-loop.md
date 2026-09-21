@@ -1,6 +1,6 @@
 ---
 title: "/ar:loop — Autonomous Experiment Loop — Agent Skill for Codex & OpenClaw"
-description: "Start an autonomous experiment loop with user-selected interval (10min, 1h, daily, weekly, monthly). Uses CronCreate for scheduling. Agent skill for Claude Code, Codex CLI, Gemini CLI, OpenClaw."
+description: "Start an autonomous experiment loop with user-selected interval (10min, 1h, daily, weekly, monthly). Uses CronCreate for scheduling. Use when the. Agent skill for Claude Code, Codex CLI, Gemini CLI, OpenClaw."
 ---
 
 # /ar:loop — Autonomous Experiment Loop
@@ -109,7 +109,7 @@ Loop started for {domain}/{name}
   Cron ID: {id}
   Auto-expires: 3 days (CronCreate limit)
 
-  To check progress: /ar:status
+  To check progress: /ar:ar-status
   To stop the loop:  /ar:loop stop {domain}/{name}
 
   Note: Recurring jobs auto-expire after 3 days.

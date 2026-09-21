@@ -79,7 +79,7 @@ Example for hypothesis "Microsoft is consolidating AI spend on Foundry":
 | **Disconfirming** | "Microsoft AI vendor diversification" |
 | **Disconfirming** | "Microsoft third-party model partnerships 2026" |
 
-`scripts/disconfirming_evidence_balance.py` enforces the ratio. Halts at <30% and prompts more disconfirming queries.
+`skills/dossier/scripts/disconfirming_evidence_balance.py` enforces the ratio. Halts at <30% and prompts more disconfirming queries.
 
 ## Source Reliability Tiering
 
@@ -91,7 +91,7 @@ Every fact in the DOCX tagged with tier (primary / secondary / tertiary):
 | **Secondary** | Mainstream news (NYT, WSJ, Reuters), trade press (TechCrunch, The Information) |
 | **Tertiary** | Blogs, forums (Reddit, HN), Glassdoor, social media |
 
-`scripts/source_tier_classifier.py` does this from URL.
+`skills/dossier/scripts/source_tier_classifier.py` does this from URL.
 
 ## Discipline (Research-Pack Convention)
 
@@ -137,7 +137,7 @@ Every fact in the DOCX tagged with tier (primary / secondary / tertiary):
 
 - Agent: [`cs-dossier`](https://github.com/alirezarezvani/claude-skills/tree/main/research/dossier/agents/cs-dossier.md)
 - Skill: [`dossier`](https://github.com/alirezarezvani/claude-skills/tree/main/research/dossier/skills/dossier/SKILL.md)
-- Source spec: [`megaprompts/12-dossier-megaprompt.md`](https://github.com/alirezarezvani/claude-skills/tree/main/megaprompts/12-dossier-megaprompt.md)
+- Source spec: `megaprompts/12-dossier-megaprompt.md` (maintainer-local draft spec — gitignored, not in the public repo)
 - Siblings: `/cs:litreview`, `/cs:grants`, `/cs:pulse`
 - Future: `/cs:patent`, `/cs:syllabus`
 

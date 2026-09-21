@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate MkDocs documentation pages from SKILL.md files, agents, and commands."""
 
+import argparse
 import os
 import re
 import shutil
@@ -24,6 +25,10 @@ DOMAINS = {
     "research": ("Research", 12, ":material-magnify:", "research-skills"),
     "business-operations": ("Business Operations", 13, ":material-cog-outline:", "business-operations-skills"),
     "commercial": ("Commercial", 14, ":material-handshake-outline:", "commercial-skills"),
+    "research-ops": ("Research Operations", 15, ":material-flask-outline:", "research-ops-skills"),
+    "compliance-os": ("Compliance OS", 16, ":material-shield-lock-outline:", "compliance-os"),
+    "markdown-html": ("Markdown to HTML", 17, ":material-language-html5:", "markdown-html-skills"),
+    "agent-launcher": ("Agent Launcher", 18, ":material-rocket-launch-outline:", "agent-launcher-skills"),
 }
 
 # Skills to skip (nested assets, samples, etc.)
@@ -47,10 +52,10 @@ def find_skill_files():
     for root, dirs, files in os.walk(REPO_ROOT):
         if "SKILL.md" not in files:
             continue
-        rel_path = os.path.relpath(root, REPO_ROOT)
+        rel_path = os.path.relpath(root, REPO_ROOT).replace(os.sep, "/")
         if any(skip in rel_path for skip in SKIP_PATTERNS):
             continue
-        parts = rel_path.split(os.sep)
+        parts = rel_path.split("/")
         domain_key = parts[0]
         if domain_key not in DOMAINS:
             continue
@@ -90,7 +95,7 @@ def find_skill_files():
             skills.setdefault(domain_key, []).append({
                 "name": skill_name,
                 "path": skill_path,
-                "rel_path": os.path.relpath(root, REPO_ROOT),
+                "rel_path": os.path.relpath(root, REPO_ROOT).replace(os.sep, "/"),
                 "is_sub_skill": is_sub_skill,
                 "parent": parent,
             })
@@ -199,6 +204,8 @@ DOMAIN_SEO_SUFFIX = {
     "productivity": "Agent Skill for Personal Productivity",
     "marketing": "Agent Skill for Landing Pages",
     "research": "Agent Skill for Research Workflows",
+    "markdown-html": "Agent Skill for HTML Output",
+    "agent-launcher": "Agent Skill for Claude Managed Agents",
 }
 
 # Domain-specific description context for pages without frontmatter descriptions
@@ -215,6 +222,12 @@ DOMAIN_SEO_CONTEXT = {
     "productivity": "personal productivity agent skill and Claude Code plugin for brain-dump capture, email triage, and reflection",
     "marketing": "landing-page generator agent skill and Claude Code plugin for single-file HTML output with 4 design styles",
     "research": "research orchestrator agent skill and Claude Code plugin for hybrid routing across pulse, litreview, grants, dossier, patent, syllabus, and notebooklm specialists",
+    "business-operations": "business operations agent skill and Claude Code plugin for process mapping, vendor management, capacity planning, and internal comms",
+    "commercial": "commercial agent skill and Claude Code plugin for pricing strategy, deal desk, partnerships, and RFP response",
+    "research-ops": "enterprise research operations agent skill and Claude Code plugin for clinical study design, R&D finance, market sizing, and product research",
+    "compliance-os": "compliance readiness agent skill and Claude Code plugin for ISO 13485, ISO 27001, SOC 2, GDPR, FDA QSR, and EU AI Act audit prep",
+    "markdown-html": "markdown-to-interactive-HTML converter agent skill and Claude Code plugin for single-file documents, code reviews, and slide decks",
+    "agent-launcher": "Claude Managed Agent launcher agent skill and Claude Code plugin for session-goal-driven interview, BYOK launch, bounded grade-iterate loops, and cron scheduled deployments",
 }
 
 
@@ -260,6 +273,14 @@ def rewrite_skill_internal_links(content, skill_rel_path):
                 or target.endswith((".py", ".json", ".yaml", ".yml", ".sh"))):
             github_url = f"{GITHUB_BASE}/{skill_rel_path}/{target}"
             return f"[{text}]({github_url})"
+        # Explicit ./ links and ALL-CAPS companion files (CONTEXT-FORMAT.md,
+        # ADR-FORMAT.md, REFERENCE.md) are skill-folder siblings, not docs pages.
+        bare = target[2:] if target.startswith("./") else target
+        stem = bare.split("/")[0].split("#")[0].rsplit(".", 1)[0]
+        if target.startswith("./") or (bare.endswith(".md") and "/" not in bare
+                                       and stem and stem == stem.upper()):
+            github_url = f"{GITHUB_BASE}/{skill_rel_path}/{bare}"
+            return f"[{text}]({github_url})"
         return match.group(0)
 
     content = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", resolve_internal, content)
@@ -277,11 +298,18 @@ def rewrite_relative_links(content, source_rel_path):
     def resolve_link(match):
         text = match.group(1)
         rel_target = match.group(2)
+        # Repo-root-relative links (e.g. engineering/grill-me/agents/cs-foo.md or
+        # marketing-skill/skills/aeo/SKILL.md) exist in the repo but not in docs/ —
+        # rewrite them to GitHub source URLs.
+        if (not rel_target.startswith(("../", "#", "http://", "https://", "mailto:"))
+                and "/" in rel_target
+                and os.path.exists(os.path.join(REPO_ROOT, rel_target.split("#")[0]))):
+            return f"[{text}]({GITHUB_BASE}/{rel_target})"
         # Only rewrite relative paths that go up (../)
         if not rel_target.startswith("../"):
             return match.group(0)
         # Resolve against source directory
-        resolved = os.path.normpath(os.path.join(source_dir, rel_target))
+        resolved = os.path.normpath(os.path.join(source_dir, rel_target)).replace(os.sep, "/")
         # Keep links to sibling .md files in the same docs directory
         # e.g. agents/product/cs-foo.md linking to cs-bar.md (same-level agent docs)
         # These resolve to agents/product/cs-bar.md — only keep if they're
@@ -293,7 +321,7 @@ def rewrite_relative_links(content, source_rel_path):
             return f"[{text}]({sibling})"
         return f"[{text}]({GITHUB_BASE}/{resolved})"
 
-    content = re.sub(r"\[([^\]]+)\]\((\.\.[^\)]+)\)", resolve_link, content)
+    content = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", resolve_link, content)
 
     # Also rewrite backtick code references like `../../product-team/foo/SKILL.md`
     # Convert to clickable GitHub links
@@ -301,7 +329,7 @@ def rewrite_relative_links(content, source_rel_path):
         rel_target = match.group(1)
         if not rel_target.startswith("../"):
             return match.group(0)
-        resolved = os.path.normpath(os.path.join(source_dir, rel_target))
+        resolved = os.path.normpath(os.path.join(source_dir, rel_target)).replace(os.sep, "/")
         # Make the path a clickable link to the GitHub source
         # Show parent/filename for context (e.g., product-analytics/SKILL.md)
         parts = resolved.split("/")
@@ -411,6 +439,20 @@ def generate_nav_entry(skills_by_domain):
                 nav_lines.append(f"        - \"{child_title}\": {child_path}")
 
     return "\n".join(nav_lines)
+
+
+def parse_args(argv=None):
+    """Parse CLI arguments BEFORE any filesystem access.
+
+    `--help` must be side-effect-free: argparse prints usage and exits 0
+    without ever touching docs/. Default (no-arg) behavior is unchanged —
+    the full docs/ tree is regenerated.
+    """
+    parser = argparse.ArgumentParser(
+        description="Generate MkDocs documentation pages from SKILL.md files, "
+                    "agents, and commands. Running with no arguments rewrites "
+                    "the docs/ tree.")
+    return parser.parse_args(argv)
 
 
 def main():
@@ -554,6 +596,8 @@ description: "{skill_count} {domain_name.lower()} skills — {domain_seo_ctx}. W
         "product": ("Product", ":material-lightbulb-outline:"),
         "project-management": ("Project Management", ":material-clipboard-check-outline:"),
         "ra-qm-team": ("Regulatory & Quality", ":material-shield-check-outline:"),
+        "markdown-html": ("Markdown to HTML", ":material-language-html5:"),
+        "agent-launcher": ("Agent Launcher", ":material-rocket-launch-outline:"),
     }
 
     if os.path.isdir(agents_dir):
@@ -568,7 +612,7 @@ description: "{skill_count} {domain_name.lower()} skills — {domain_seo_ctx}. W
                     continue
                 agent_name = agent_file.replace(".md", "")
                 agent_path = os.path.join(domain_path, agent_file)
-                rel = os.path.relpath(agent_path, REPO_ROOT)
+                rel = os.path.relpath(agent_path, REPO_ROOT).replace(os.sep, "/")
                 title = extract_title(agent_path) or prettify(agent_name)
                 title = re.sub(r"[*_`]", "", title)
                 # If H1 is a raw slug (cs-foo-bar), prettify it
@@ -629,6 +673,10 @@ description: "{agent_desc}"
         "finance": "finance",
         "business-operations": "business-operations",
         "commercial": "commercial",
+        "research-ops": "research-ops",
+        "compliance-os": "compliance-os",
+        "markdown-html": "markdown-html",
+        "agent-launcher": "agent-launcher",
     }
     seen_slugs = {entry[1] for entry in agent_entries}
     for skill_domain in DOMAINS:
@@ -657,7 +705,7 @@ description: "{agent_desc}"
                 if slug in seen_slugs:
                     continue
                 agent_path = os.path.join(plugin_agents_dir, agent_file)
-                rel = os.path.relpath(agent_path, REPO_ROOT)
+                rel = os.path.relpath(agent_path, REPO_ROOT).replace(os.sep, "/")
                 title = extract_title(agent_path) or prettify(agent_name)
                 title = re.sub(r"[*_`]", "", title)
                 if re.match(r"^cs-[a-z-]+$", title):
@@ -745,7 +793,7 @@ description: "{agent_count} agent-native orchestrators for Claude Code, Codex CL
                 continue
             cmd_name = cmd_file.replace(".md", "")
             cmd_path = os.path.join(commands_dir, cmd_file)
-            rel = os.path.relpath(cmd_path, REPO_ROOT)
+            rel = os.path.relpath(cmd_path, REPO_ROOT).replace(os.sep, "/")
             title = extract_title(cmd_path) or prettify(cmd_name)
             title = re.sub(r"[*_`]", "", title)
 
@@ -816,7 +864,7 @@ description: "{cmd_desc}"
             if slug in seen_cmd_slugs:
                 continue
             cmd_path = os.path.join(cmd_dir, cmd_file)
-            rel = os.path.relpath(cmd_path, REPO_ROOT)
+            rel = os.path.relpath(cmd_path, REPO_ROOT).replace(os.sep, "/")
             title = extract_title(cmd_path) or prettify(cmd_name)
             title = re.sub(r"[*_`]", "", title)
 
@@ -899,4 +947,5 @@ description: "{cmd_count} slash commands for Claude Code, Codex CLI, and Gemini 
 
 
 if __name__ == "__main__":
+    parse_args()
     main()

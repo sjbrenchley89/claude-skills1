@@ -5,6 +5,875 @@ All notable changes to the Claude Skills Library will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added — engineering/spinning-up-deep-rl: the first book compiled by book-to-skill
+
+Knowledge-base plugin compiled end-to-end by `engineering/book-to-skill` from OpenAI's
+[Spinning Up in Deep RL](https://spinningup.openai.com/) (MIT, Copyright (c) 2018 OpenAI;
+primarily developed by Joshua Achiam). 20 chapters, a glossary, a patterns file and a
+decision cheatsheet, behind a 2,101-token resident core.
+
+- **The full pipeline, not a hand-write.** `openai/spinningup` cloned, its `docs/`
+  reStructuredText tree (38 files, ~37k words, ~49K tokens) run through
+  `extract_document.py --mode technical` → analysis → chapter files → supporting files →
+  master `SKILL.md` → `book_skill_validator.py` → `skill_plugin_emitter.py`. The validator
+  passes clean in `--strict` mode and every file is inside budget.
+- **Rights basis `open-license`, stated and honoured.** The emitter's Step-11 gate refuses a
+  shareable package without one. MIT permits derivative distribution; upstream's notice is
+  reproduced in full in the plugin's `LICENSE` beside this package's own, and `README.md`
+  names the source, the author and the source's frozen version.
+- **Structure follows the source's own `toctree`.** User documentation (ch01-06), Introduction
+  to RL Parts 1-3 (ch07-09), resources — the researcher essay, key papers, exercises,
+  benchmarks (ch10-13), one chapter per algorithm in lineage order (ch14-19: VPG → TRPO → PPO,
+  DDPG → TD3 → SAC), and the logger / MPI / ExperimentGrid utilities (ch20).
+- **The cheatsheet carries the judgment a glossary cannot** — the under-5-minute debug
+  turnaround, the 3-seed minimum (10+ to be thorough), family-specific benchmark network
+  defaults, and Spinning Up's own parity disclosure: DDPG/TD3/SAC are research-grade,
+  VPG/TRPO/PPO are not, and the docs say to use OpenAI Baselines for those.
+- **Counters:** skills 387 → 388; agents 117 → 118; commands 149 → 150; plugins 98 → 99.
+  Tools and references unchanged by this plugin — a compiled knowledge base ships notes, not
+  scripts. (These sit on top of `deep-learning-book`, which merged into `dev` first; the
+  derived totals are 388 skills / 727 tools / 842 references / 118 agents / 150 commands /
+  99 plugins.)
+
+### Fixed — book-to-skill's plugin emitter produced manifests this repo's CI rejects
+
+`skill_plugin_emitter.py` wrote its whole `source` provenance block into `plugin.json`, with an
+inline comment asserting that `source` and `attribution` were approved extension fields. That had
+been true and no longer was: Claude Code rejects an entire manifest on any unrecognized key
+(issue #954), and `scripts/check_plugin_json.py` hard-fails such a manifest, pointing at
+`.claude-plugin/authoring-notes.json` instead. Every package the emitter produced therefore failed
+the blocking CI gate the moment it was committed — a defect at the very last step of the pipeline,
+which is why it had gone unnoticed. `_plugin_manifest()` now emits spec fields only and a new
+`_authoring_notes()` writes the sidecar. Recorded as deviation 26 in
+`engineering/book-to-skill/README.md`. The printed `marketplace.json` snippet is unchanged: `source`
+is a valid key there, which is how it leaked into the manifest originally.
+
+### Added — engineering/deep-learning-book: a companion to the free Deep Learning textbook
+
+New `engineering/deep-learning-book/` plugin: a study companion for *Deep Learning* by
+Goodfellow, Bengio & Courville (MIT Press, 2016), free to read at deeplearningbook.org.
+One skill, 4 stdlib-only tools, 4 references, 3 assets, 1 agent, 3 commands.
+
+- **Companion, not compilation — and that was the design decision.** `book-to-skill`'s
+  rights gate refuses a `shareable` package without `public-domain` / `open-license` /
+  `internal-docs` / `author-permission`, none of which applies to an MIT Press title whose
+  own site states the HTML-only format exists as a friction against copying under the
+  authors' contract; its rights reference lists publishing a compiled skill of a copyrighted
+  book to a public marketplace under **Do not**, and its hard rule 1 forbids scraping a book
+  from the web. So nothing here reproduces the book: every chapter file is original
+  synthesis linking to the official free chapter, and the organizing structure is the
+  published table of contents. **The rule this sets:** convert a copyrighted work into a
+  companion that indexes and updates the source, never a compilation that reproduces it.
+- **The compiled-skill shape, validated by the compiler's own gate.** Master `SKILL.md`
+  (~2.0k tokens, chapter index + topic index), `chapters/ch01..ch20`, `glossary.md`,
+  `patterns.md`, `cheatsheet.md` — passes `book_skill_validator.py` clean with every file
+  inside `token_budget_estimator.py`'s caps.
+- **The 2016→2026 delta layer is the differentiator.** A compilation freezes a source at its
+  publication date; this one dates it. Every chapter carries "What changed after 2016", and
+  `references/book_to_2026_delta.md` gives five corrections with primary citations and
+  per-claim confidence: double descent qualifying Ch 5's U-curve, AdamW splitting weight
+  decay from L2, transformers displacing Ch 10's recurrence, diffusion growing out of Ch 18's
+  score matching, and self-supervised learning vindicating Ch 15 while replacing its methods.
+  Two contested claims are marked contested rather than propagated; two named as folklore.
+  Stated rule: **the conflict is almost always in the recommendation, not the analysis.**
+- **Four tools, each with a real refusal.** `reading_path_planner.py` (prerequisite closure
+  over the book's actual dependency graph, priced in weeks; exit 3 naming what covers an
+  out-of-scope goal, exit 4 with forcing questions when unroutable; ties break on keyword
+  specificity, not alphabetically); `training_diagnostics.py` (Ch 11's rules in priority
+  order, so a NaN is never reported as overfitting; exit 4 rather than diagnosing with no
+  instruments); `capacity_planner.py` (regularization ladder in cost order with "shrink the
+  model" ranked **last** in the overparameterized regime; exit 4 on a val-below-train split);
+  `model_arithmetic.py` (params/FLOPs/activation memory for conv, linear, position-wise
+  linear, MHA and LSTM/GRU stacks; exit 5 naming the layer whose shapes do not connect).
+- `cs-deep-learning-tutor` agent; `/cs:deep-learning`, `/cs:dl-reading-path`,
+  `/cs:dl-diagnose`. **Counters:** skills 386 → 387; tools 723 → 727; refs 838 → 842;
+  agents 116 → 117; commands 146 → 149; plugins 97 → 98.
+
+### Added — marketing/linkedin: organic LinkedIn presence with the platform rules in code
+
+New `marketing/linkedin/` plugin, answering
+[discussion #934](https://github.com/alirezarezvani/claude-skills/discussions/934), which
+asked for a strategic assistant for growing a LinkedIn presence organically rather than a
+post generator. Six skills, 17 stdlib-only tools, 15 references, 2 agents, 8 commands.
+
+- **The design constraint is the differentiator.** The plugin holds no LinkedIn credentials,
+  makes no API calls, scrapes nothing, and sends nothing — automated posting, connecting,
+  commenting, and liking are prohibited by LinkedIn's User Agreement §8.2, and a restricted
+  account ends a compounding asset. `linkedin_policy_gate.py` runs before any drafting and
+  refuses seven classes of request (automation, scraping, engagement pods, bulk messaging,
+  fake identity, fabricated proof, named third-party automation platforms), each with the
+  policy anchor and a **compliant substitute** — the gate never just says no.
+- **`linkedin-skills`** (orchestrator, `context: fork`) — policy gate + deterministic
+  five-lane router (route 0 / ask 2 / no-signal 3) with cross-lane prerequisites.
+- **`linkedin-profile`** — headline scored on audience/outcome/proof/searchability/clarity
+  against the 220-char cap and the ~60-char front-load window; whole-profile audit across 14
+  weighted checks with fixes ranked by **points per hour** and a first-hour plan; About
+  builder that refuses a fold cutting mid-sentence or carrying no audience and no proof.
+- **`linkedin-strategy`** — positioning brief validator (six real objectives, an audience
+  specific enough to exclude someone, 2-4 proof-backed pillars, a **mandatory exclusion
+  list**); cadence planner that prices the week in minutes and returns a comment-only plan
+  below a 90-minute floor; newsletter gate on LinkedIn's published 150-follower evaluation
+  threshold plus six-month cadence cost, with a stop rule written before issue one.
+- **`linkedin-content`** — post linter across mechanics / hook / integrity / accessibility,
+  blocking on the 3,000-char cap, engagement bait, and **Unicode pseudo-bold** (screen
+  readers announce it as mathematical symbols; search does not index it as words); format
+  picker over nine native formats; repurpose splitter with a **content-hash reuse ledger**.
+- **`linkedin-engagement`** — comment roster capped at two appearances per account per week;
+  message builder that refuses a template without a person-specific line and refuses an ask
+  in a first-touch connection note; volume guard that refuses above 40 invitations a day as
+  an automation plan regardless of intent.
+- **`linkedin-analytics`** — median/MAD describer with Tukey bands (a mean describes a
+  distribution none of your posts belong to); four-gate permutation pattern miner with
+  **multiple-comparisons accounting** and mirrored-candidate de-duplication; experiment
+  planner that reports infeasibility rather than quietly shrinking the effect. Refuses to
+  conclude anything below 10 posts.
+- **Evidence discipline — two widely repeated claims corrected rather than propagated.**
+  (1) "A personalised connection note triples acceptance (~45% vs ~15%)" is not supported by
+  the largest samples, which show acceptance close to identical either way (~26.4%); what a
+  note moves is the **post-accept reply rate** (~5.4% → ~9.4%), which is why the builder
+  refuses an ask in a first-touch note. (2) The ~19% in-body link reach reduction has never
+  been confirmed by LinkedIn as a penalty and has a plausible dwell-time explanation, so it
+  is a warning rather than a blocking finding. Every reference carries per-claim confidence
+  levels (🟢 LinkedIn-official / 🟡 third-party study / 🔴 folklore).
+- All six SKILL.md files are a full **6/6 PASS** on the write-a-skill checklist. Every tool
+  supports `--help`, `--sample`, and `--output json` with typed exit codes.
+- **Counters:** skills 380 → 386; plugins 96 → 97; tools 706 → 723; references 823 → 838;
+  agents 114 → 116; commands 138 → 146 (verified via `scripts/derive_counters.py --check`).
+
+### Fixed
+
+- Synced three previously-merged skills (`engineering/agent-memory`, `engineering/hivemind`,
+  `engineering/skill-doctor`) into the `.hermes/` and `.vibe/` mirror trees, which had
+  drifted behind `.codex/` and `.gemini/`.
+
+## [2.12.0] - 2026-08-24 — consolidated release: 20 domains, 380 skills, full issue-triage sweep
+
+**First tagged release since v2.9.0.** Versions 2.10.0–2.11.2 were documented in
+CLAUDE.md/README at the time but never entered here, so the Release workflow never
+tagged them; this entry consolidates everything since the v2.9.0 tag — the
+previously documented v2.10.x/v2.11.x work plus all post-2.11.2 merges. Headline
+counters at this release: **380 skills · 96 marketplace plugins · 20 domains ·
+706 Python tools · 823 reference docs · 114 agents · 138 slash commands**
+(derived and gated by `scripts/derive_counters.py --check`).
+
+### Added — consolidated from the untagged v2.10.0–v2.11.2 releases
+
+- **markdown-html/** domain complete (v2.10.0–v2.10.3): orchestrator +
+  design-system foundation, then `md-document` (long-form), `md-review`
+  (2-col code review), `md-slides` (single-file deck with presenter mode).
+- **engineering/agent-harness** (v2.11.0): manifest builder + goal compiler +
+  loop controller turning any domain into a bounded, self-verifying agent loop;
+  agentic-readiness audit of both engineering folders.
+- **product-team + project-management as agent-harness domains** (v2.11.1):
+  fork-orchestrators, deterministic goal routers, Jira snapshot bridge with
+  Monte Carlo forecasting, delegation-governance loop gate, discovery cadence
+  tracker + OST linter; audit record `audit/pm-product-agentic-2026-07/`.
+- **engineering/skillopt-sleep** (v2.11.2): vendored microsoft/SkillOpt nightly
+  self-improvement engine with 23 documented hardening deviations.
+
+### Added — post-v2.11.2 merges in this release
+
+- **agent-launcher/** — 20th top-level domain: Claude Managed Agent launcher
+  (full detail in its section below).
+- **engineering/memory-engineering** — design/price/audit agent memory systems
+  (cost profiler, architecture picker, density auditor, forgetting-policy linter).
+- **engineering/agent-memory** — four-tier (L0–L3) promotion-gated memory ladder
+  over Claude Code hooks; nothing reaches a CLAUDE.md without a human adopt.
+- **engineering/human-gate**, **engineering/book-to-skill**,
+  **engineering/hivemind** (PR #979), **productivity/fable-goal**,
+  **productivity coverage expansion** (weekly-review, deep-work, meetings +
+  public audit `audit/productivity-2026-07/`),
+  **marketing local-seo-manager**, code-reviewer language expansion —
+  detailed sections below.
+- **c-level-agents/** promoted to its own top-level domain directory (issue #949).
+
+### Fixed — full reported-issue triage sweep (PRs #972, #973, #982)
+
+All 17 open issues driven to a final state; the 14 resolvable ones fixed and closed:
+
+- **#954** — 39 `plugin.json` manifests carried non-spec `source`/`attribution`
+  keys that made Claude Code reject the whole manifest (40% of the marketplace
+  uninstallable). Keys relocated to `.claude-plugin/authoring-notes.json`
+  sidecars; `check_plugin_json.py` now hard-fails any recurrence in CI.
+- **#949** — `c-level-skills` never loaded because `c-level-agents` was nested
+  inside its marketplace source; moved to a top-level directory.
+- **#885** — plugin skills shadowing built-in commands (`status`, `review`,
+  `init`, `resume`) renamed across four plugins (`memory-status`,
+  `pw-init`/`pw-review`, `hub-init`/`hub-status`, `ar-status`/`ar-resume`);
+  new blocking CI gate `scripts/check_skill_names.py` + rule in
+  SKILL-AUTHORING-STANDARD.md.
+- **#969** — `UnicodeEncodeError` on legacy Windows codepages: nine scripts now
+  reconfigure stdout/stderr to UTF-8; `PYTHONUTF8=1` documented.
+- **#968** — Windows symlink-checkout caveat documented (INSTALLATION.md
+  "Windows Notes" + README pointer).
+- **#933** — all dead links to the maintainer-local `megaprompts/` tree
+  (~75 files incl. the docs site) replaced with annotated plain text.
+- **#931** — DynamoDB on-demand pricing corrected to post-Nov-2024 rates.
+- **#924** — plugin hook commands quote `"${CLAUDE_PLUGIN_ROOT}"` (space-safe).
+- **#978** — playwright-pro's TestRail/BrowserStack MCP servers (which could
+  never start — dependencies never installed) are now a documented opt-in
+  instead of a permanent `Failed to connect` pair for every user.
+- **#977** — two agents shipping without YAML frontmatter, repaired via the
+  G10 frontmatter gate work (PR #936).
+- Spam/out-of-scope issues #925, #960, #923, #951 closed with rationale;
+  proposals #910, #952, #962 triaged with approval/scoping replies;
+  superseded PRs #932/#966 closed with credit.
+
+### CI
+
+- New blocking gates since v2.9.0: built-in-shadowing skill names (#885),
+  frontmatter YAML validation (G10), retired-model lint (G7), path linter G1
+  and script smoke G8 flipped blocking, plugin-manifest key rejection (#954),
+  marketplace description 1024-char cap (Copilot CLI, PR #964).
+
+The sections below — formerly stacked as `[Unreleased]` — are part of this release.
+
+### agent-launcher: session-goal domain plugin for Claude Managed Agents (PR #961, merged 2026-08-21)
+
+### Added — `agent-launcher/` (new top-level domain, 19th)
+
+Plugin re-implementation of Anthropic's
+[`launch-your-agent`](https://github.com/anthropics/launch-your-agent) reference
+skill (Apache-2.0; **independent, not a fork**) for building **Claude Managed
+Agents (CMA)** in the user's own Anthropic account. Organizing idea: **every
+session starts with a goal** (`./my-agent/goal.json`, surfaced by an opt-in
+`AGENT_LAUNCHER_SESSION=1` SessionStart hook and driven by `/cs:goal`);
+`loop_compiler.py` compiles that goal into a **bounded grade→iterate loop**
+(CMA `user.define_outcome` self-grading, `max_iterations` clamped 1..20 — never
+unbounded), a **recurring POSIX-cron scheduled-deployment loop** ("run without
+you", optionally self-grading each firing via a nested outcome), or a
+**single-pass interview→stage→launch workflow**.
+
+- **6 skills:** `agent-launcher-orchestrator` (`context: fork` goal router with
+  exit-code route/ask/refuse) + `interview` (six intake slots → build sheet with
+  primitives table + v1/v2 deferrals + eval plan) + `stage-launch` (validated
+  env/agent/session/kickoff payloads + resumable **BYOK curl** launch script
+  that reads `$ANTHROPIC_API_KEY` at runtime and never embeds it) +
+  `grade-iterate` (outcome/rubric + verdict reader + held-back eval scaffold
+  capped at the 25-thread ceiling) + `run-without-you` (5-field POSIX cron +
+  IANA tz + wall-clock-DST validation, deployment payload with test-run curl,
+  NEXT-DIRECTIONS writer) + `wrap-up` (primitives inventory + regenerated
+  single-file overview HTML + ranked next upgrades).
+- **18 stdlib-only deterministic scaffolder tools** (3 per skill; NO network/API
+  calls; all pass `--help` + `--sample`), **4 agents** (orchestrator +
+  interviewer + grader + deployer), **8 `/cs:*` commands** (launch, goal,
+  interview, stage-launch, grade, run-without-you, wrap-up,
+  grill-agent-launcher), **opt-in SessionStart/SessionEnd hooks** (exit 0 on any
+  error — can never break a session), **5 shared references**, **4 assets**
+  (build-sheet JSON schema + overview/NEXT-DIRECTIONS templates + example).
+- Validators enforce CMA limits (≤20 skills/session, ≤8 memory stores, depth-1
+  multiagent ≤20 roster / ≤25 threads, `max_iterations` ≤20, ≤20 creds/vault,
+  ≤1,000 deployments/org); `payload_validator.py` FAILs on any embedded API key.
+- **Verification:** independent 10-agent workflow re-checked every SPEC.md part
+  against disk — 9/9 PASS, zero differences from spec (delivery report kept in
+  maintainer-local `documentation/`, per the sprint-artifact convention; the
+  public build target is `agent-launcher/SPEC.md`). Full 4-phase pipeline
+  verified end-to-end; generated `launch.sh` passes `bash -n`.
+- **Counters** (at merge): skills 362 → 368, domains 18 → 19, tools 644 → 664,
+  refs 741 → 746, agents 102 → 106, commands 116 → 124, plugins 88 → 89
+  (derived via `scripts/derive_counters.py --check`).
+- Distinct from `engineering/agent-harness` (generic bounded loop over any repo
+  domain) and `engineering/write-a-skill` (authors Claude Code skills, not CMAs).
+
+### human-gate: batched human review as a verification artifact (this PR)
+
+### Audited — `petergyang/human-review`
+
+Public audit record at `audit/human-review-2026-08/AUDIT.md`. Upstream (npm
+`human-review@0.6.0`, MIT © Peter Yang) is a ~5,200 LOC Node application that opens
+an HTML/Markdown file or localhost page in the browser for direct editing and
+anchored comments, then ships the batch back to the agent as JSON. **Verified: its
+own test suite passes 90/90.** Security posture is better than most local-server
+tools — loopback-only bind, DNS-rebinding `Host` check, constant-time token compare,
+realpath-checked traversal guard, a deliberately inert Markdown renderer, and a
+45-minute idle self-shutdown.
+
+**Verdict: do not vendor, do adopt the pattern.** Node 20 + an npm runtime dependency
+fails the same stdlib-only test that kept the heavier `skillopt` package out in
+v2.11.2. Seven findings recorded, three material: **F1 (HIGH)** the skill instructs
+the agent to run unpinned `npx -y human-review`, so every invocation may fetch and
+execute a newly published version; **F2 (MED)** "do not end your turn" plus re-poll
+on timeout, with no headless guard and no retry cap — the AR5 loop-discipline gap
+`audit/engineering-agentic-2026-07/` already named as repo-wide; **F3 (MED)** only
+`/api/*` is token-gated, not `/artifact/<key>` or `/s/<id>`.
+
+Also worth stating plainly: despite the name, this is **not** a humanizer. It is
+human *approval*, not human *voice* — no overlap with `engineering/behuman` or
+`marketing-skill/content-humanizer`.
+
+### Added — `engineering/human-gate`
+
+Conceptual derivation (no upstream code copied), built to this repo's conventions:
+three stdlib-only Python scripts, no server, no socket, no network fetch.
+
+- **`review_page_builder.py`** — Markdown/HTML → single-file review page with every
+  block anchored (`data-hg="b7"`). **Zero network requests** — no CDN, no fonts, no
+  Prism; ~11 KB, opens over `file://`. Markdown is rendered by a stdlib subset parser
+  that escapes before applying inline markup and scheme-allowlists every href;
+  HTML input is re-emitted through `html.parser` with `<script>`/`<style>`/`<head>`
+  dropped and top-level block elements tagged. Review UI is vanilla JS with
+  localStorage persistence and an export that writes the sidecar.
+- **`feedback_parser.py`** — sidecar Markdown → `batch.v1` JSON. Severities
+  BLOCKER/MAJOR/MINOR/NIT (matching `markdown-html/md-review`, from Google's
+  code-review guidance) plus EDIT/NOTE/APPROVE. Verifies every quote against the real
+  file and reports mismatches rather than swallowing them. Strips HTML comments so an
+  example written inside one cannot parse as a real sign-off.
+- **`human_gate.py`** — `open`/`status`/`collect`/`close`/`reset` state machine with
+  atomic writes and `0700`/`0600` state permissions. Gate rules **G1–G7**: refuses to
+  close with no collected round, an open BLOCKER/MAJOR, an unnamed reviewer, a sidecar
+  changed after collection, an exhausted round cap (exit 5 = escalate, never pass), a
+  waiver without a recorded reason, or a round carrying unresolved integrity problems.
+  Waivers store both the reason and every refusal they overrode.
+
+**Four more fixes came out of a second PR review round**, each reproduced before fixing:
+**(a)** the HTML artifact path re-emitted attributes verbatim, so a reviewed draft containing
+`<img src=x onerror=...>`, `<a href="javascript:...">` or an `<iframe>` executed inside the
+review page — the Markdown path had `_safe_href` scheme-allowlisting all along and the HTML
+path had nothing. `sanitize_attrs()` now drops `on*`/`srcdoc`/`srcset`, runs every URL
+attribute through the same allowlist (control characters stripped first, so `java\tscript:`
+cannot smuggle a scheme), and `DROP_TAGS` removes `iframe`/`object`/`embed`/`base`. Legitimate
+`https:` links and relative images survive. **(b)** `verify_quotes()` compared a browser
+selection (rendered text) against raw markup, so quoting a sentence containing `**bold**` or a
+link failed — and since G7 made that blocking, it refused a legitimate close. It now matches
+against raw *or* a rendered-text projection, while a genuinely fabricated quote is still
+caught. **(c)** `state["waiver"]` was never cleared, so a clean unwaived round N+1 still
+printed round N's waiver reason — in a tool whose premise is an honest record, that is its own
+integrity bug. **(d)** `status` returned 4 for both "no sidecar yet" and "collected, blockers
+open"; the blocked case now returns 2, matching `close`, so an agent can branch on the exit
+code alone (0 clear · 2 blocked · 3 collect · 4 nothing yet).
+
+**A fifth round found two more.** `state_dir()` anchored gate state to `os.getcwd()` while
+keying it by the artifact's realpath, so an agent whose shell cwd drifted between turns
+silently started from empty state — `close` from a subdirectory reported G1 "nobody has
+looked at this" for a round that really was collected. It failed closed rather than falsely
+passing, but it lost real feedback; state now follows the artifact, the same way the sidecar
+and review page already do (`--state-dir` still wins). Separately, `build_page()` substituted
+`__CONTENT__` before `__TITLE__`/`__CONFIG__`, so reviewing a document that mentions those
+tokens — this skill's own docs, for instance — re-substituted inside the inserted body and
+injected the entire JSON config into the visible page. All three slots now fill in a single
+`re.sub` pass, and the Markdown `--sample` fixture carries the token text so the case is
+guarded. Minor: `--waive` with nothing to waive now says so instead of silently no-opping.
+
+**A fourth round found the gate itself was one flag away from opt-out.** `--waive` applied to
+whatever `gate_refusals()` returned — including **G1, "no review round has been collected"** —
+so an agent could close having had no review at all by supplying any reason string. That is the
+most tempting shortcut under time pressure and it defeats the skill's entire premise, so G1 is
+now **unwaivable**: a waiver accepts objections a reviewer raised, it cannot manufacture a
+review that never happened. Waiving a genuine objection still works. Same round: inline
+`style` joined `DROP_ATTRS` (a `background-image:url(https://…)` beacons the reviewer's IP on
+open with no script involved, breaking the stated no-network property — and the `<style>` tag
+was already dropped, so keeping the attribute was inconsistent too); Markdown `![alt](url)`
+now renders a real scheme-checked `<img>` instead of leaking a stray `!` before a link (which
+also made `_safe_href(image=True)` dead code on that path); an unterminated `<script>` now
+emits a diagnostic instead of silently truncating the body; and raw-HTML `target="_blank"`
+anchors get the same `rel="noreferrer noopener"` the Markdown path already added.
+
+**A third review round found the HTML path was broken outright.** `meta`, `link` and
+`base` are void elements: `html.parser` fires `handle_starttag` for them but never a
+matching `handle_endtag`. Because they were also in `DROP_TAGS`, each bare `<meta charset>`
+incremented the skip counter permanently, so every real HTML5 document — anything with a
+charset meta or a stylesheet link in `<head>` — swallowed its entire body and reported
+"No reviewable blocks". The documented landing-page use case simply did not work; earlier
+HTML fixtures happened to use `<title>`/`<style>` only, which is why three rounds missed it.
+Void drop-tags no longer touch the counter. `--sample` now builds **both** a Markdown and a
+full-DOCTYPE HTML fixture, asserts the expected block count for each, exits 2 on regression,
+and writes to a temp dir so a sample run cannot litter the caller's cwd. Same round:
+`xlink:href` joined the URL allowlist (SVG anchors still honour it, so
+`<svg><a xlink:href="javascript:...">` bypassed the plain `href` check), and `status` now
+previews **every** gate rule through a shared `gate_refusals()` — previously it looked only
+at blocking items, so a round with no named reviewer reported 0 while `close` refused on G3.
+
+**A sixth round caught the void-element fix having been only half-applied, and a forgery
+route through the artifact itself.** The round-three commit message claimed "meta, link and
+base are void elements", but only `meta` and `link` reached `VOID` — so `<base href="/">`,
+which sits in the `<head>` of a great many real pages, still swallowed the whole body and
+returned "No reviewable blocks". `VOID` is now the complete HTML spec list rather than a
+hand-picked subset, and `SAMPLE_HTML` carries a `<base>` tag so the regression gate would
+catch a third recurrence. Separately: a reviewed HTML artifact carrying its own
+`data-hg="..."` attribute kept it, and the builder appended a second — browsers honour the
+*first*, and attribute values may contain raw newlines, so a crafted artifact could inject
+a forged `## APPROVE` heading into the exported sidecar. That is the same silent-false-approval
+failure G7 exists to prevent, arriving through the artifact instead of the sidecar. Reserved
+attributes (`data-hg`) and reserved element ids (the page's own `doc`, `items`, `reviewer`,
+`export`, …) are now stripped from reviewed HTML before anchoring.
+
+**G7 came out of the first PR review round** and closes a real hole: a mistyped severity heading
+(`## BLOKCER`) silently downgrades to `NIT`, so before this a reviewer's genuine blocker
+could be lost to a typo and `close` would still exit 0. Reproduced, then fixed — the
+parser's integrity problems (unknown severity, EDIT with no replacement text, a quote
+that is not in the target file) are now closer-blocking rather than advisory prose.
+Problems that already have their own rule (G2, G3) are filtered so they are not
+double-reported.
+
+**Loop discipline — the deliberate inversion of upstream.** There is no blocking poll:
+`status` returns immediately, `open` detects a headless host (`CI`, SSH, no `DISPLAY`)
+and says so rather than sending the agent to wait at a browser that will never appear,
+and rounds are capped with escalation on exhaustion. The sidecar is plain, hand-writable
+Markdown, so the loop still closes over SSH and in CI where no browser exists.
+
+**Optional bridge**, opt-in and asked-first: `npx -y human-review@0.6.0` — always
+pinned, never bare. It changes the editor; the gate still governs closure.
+
+Ships 3 references citing 7–8 sources each (Bainbridge *Ironies of Automation*,
+Parasuraman & Riley, Fagan inspection, Wiegers, Weinberg, *SWE at Google* ch. 9,
+W3C Web Annotation `TextQuoteSelector`, Conventional Comments, Klein pre-mortem,
+Nygard *Release It!*), a `batch.v1` JSON schema, a worked sidecar example,
+`cs-human-gate` agent, and `/cs:human-gate`. SKILL.md is a full PASS on the
+write-a-skill 6-item checklist; description validator PASS.
+
+### Changed — counters
+
+Merged on top of `book-to-skill`, which landed in `dev` while this branch was open:
+skills 363 → 364, tools 663 → 666, refs 746 → 749, agents 103 → 104,
+commands 118 → 119, plugins 89 → 90, engineering row 85 → 86
+(derived via `scripts/derive_counters.py --check`).
+
+---
+
+### book-to-skill: document → knowledge-base skill → plugin (this PR)
+
+### Added — `engineering/book-to-skill`
+
+Derived from [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill)
+(MIT). Compiles a book, documentation folder, or spec collection (PDF, EPUB, DOCX,
+HTML, Markdown, RST, AsciiDoc, RTF, MOBI/AZW) into an agent skill: a resident master
+`SKILL.md` (core frameworks + chapter index + topic index, capped at 4k tokens) plus
+on-demand `chapters/chNN-*.md`, `glossary.md`, `patterns.md`, and a decision
+`cheatsheet.md`. The agent reads the core, then one chapter — never the whole source
+again.
+
+The extraction library (`scripts/book_to_skill/` — 12 modules including 7 per-format
+parsers) is vendored close to verbatim and keeps upstream's format chains, chapter
+detection across Latin/Roman/Chinese/Thai/Korean heading styles, invisible-Unicode
+(Trojan Source) sanitization, and the DOCX entity-expansion guard.
+
+**25 numbered deviations** are recorded in `engineering/book-to-skill/README.md`,
+which is the authoritative list. Highlights:
+
+- **(5) No implicit installs.** `--install-missing` defaults to `report` — it prints
+  the pip command and uses the stdlib fallback, where upstream prompts on a TTY and
+  runs `pip install` into the caller's environment.
+- **(6) Rights gate.** `skill_plugin_emitter.py --distribution shareable` refuses
+  without `--rights` from `public-domain|open-license|internal-docs|author-permission`.
+  `fair-use` is deliberately excluded — a defence, not a licence.
+- **(10) Merged, extended validator.** Upstream's two validators become one
+  four-family gate, adding **budget** (token caps) and **index** (dead chapter links,
+  unindexed chapter files, dangling topic refs) — the failure that silently breaks
+  navigation while the skill still looks complete, and which upstream did not check.
+- **(11)** Folded YAML scalars now parse, so a wrapped description no longer
+  under-reports its length past the 1024-char cap.
+- **(12)** `discovery_tax.py` → `token_budget_estimator.py`: optional `tiktoken` path
+  dropped, post-flight budget audit added, and an explicit **worth-converting
+  verdict** that says "just read it" when the source is under ~3× the compiled skill.
+
+- **(15) Private, per-invocation working directory.** Upstream's fixed
+  `<tempdir>/book_skill_work` is CWE-377/CWE-59 on a shared host — a local user can
+  pre-create it and plant a symlink named `full_text.txt`, and `Path.write_text` follows
+  symlinks. Now a fresh `mkdtemp` (0700, unpredictable) with 0600 artifacts; an explicit
+  `--workdir` is symlink-refused and mode-restricted. Also fixes a real bug: `parsers/calibre.py`
+  read a module-level path constant and so ignored `--workdir` entirely.
+
+- **(17) Zip-of-XML hardening generalized, plus decompression-bomb caps.** Upstream's
+  DTD/entity guard covered DOCX only; EPUB's `ebooklib` path handed the archive straight to a
+  third-party XML stack. The guard now lives in `book_to_skill/zip_safety.py` and runs for
+  both, and every archive read checks declared size and compression ratio before
+  decompressing — a 200 MB zip bomb is refused at ~14 MB peak RSS.
+- **(18) Packaging refuses a source tree containing symlinks.** `shutil.copytree` defaults to
+  following links, which would bake a link target's real content into a package that may be
+  emitted as `--distribution shareable`. `_assert_no_symlinks()` walks the whole tree and
+  refuses, before the validation branch so `--skip-validation` cannot bypass it.
+
+- **(19) The magic-byte sniff path goes through the size budget too.** Unknown-extension
+  files read a `mimetype` member with a bare `zf.read()` before any format was chosen —
+  ahead of every check in `zip_safety.py`. Now routed through `safe_read()`; a 200 MB
+  extensionless bomb is refused at ~15 MB peak RSS.
+- **(20) Emitter correctness and scope.** `--author`/`--author-url` now reach the printed
+  marketplace entry; a post-copy re-walk deletes the package if a symlink appears during the
+  copy (closing the check-then-act window); and `source.license_scope` records that the
+  top-level `license` covers the scaffolding, not the compiled notes.
+
+- **(21-24) Skill-quality audit** — read as a skill rather than as code. SKILL.md's
+  quick-start referenced `$WORKDIR`/`$SKILLS_HOME` without defining them (traceback if
+  followed literally; all five steps now execute verbatim); `token_budget_estimator.py
+  --skill-dir <typo>` reported a clean audit at exit 0 and now refuses; `epub.py`'s
+  `except (KeyError, Exception)` was silently disarming the zip-size refusal at that call
+  site; and `tool | head` no longer tracebacks.
+
+- **(25) Workdir race closed by fd pinning.** `mkdir(exist_ok=True)` does not raise on a
+  symlink-to-directory (its exists-branch follows symlinks), and a file inside a swapped
+  directory is not itself a link — so the artifact-level check could not back up the
+  directory-level one. The directory is now pinned with `O_NOFOLLOW|O_DIRECTORY` and both
+  artifacts written through that fd; `_write_private` creates with `O_CREAT|O_EXCL|O_NOFOLLOW`
+  at 0600. Verified against a live mid-write directory swap.
+
+**Repo-native addition with no upstream counterpart — Step 11 / `/cs:book-to-plugin`.**
+Upstream stops at a bare folder in `~/.claude/skills/`, which this library cannot route
+to. `skill_plugin_emitter.py` wraps a compiled skill as a full plugin package (manifest
++ `cs-<slug>` agent + `/cs:<slug>` command + README) and prints the marketplace entry.
+It never edits `marketplace.json` itself, refuses to wrap a skill carrying validation
+errors, and guards its `--force` overwrite path against symlinks, paths outside the
+destination root, and directories that are not plugin packages.
+
+Ships 4 stdlib-only tools (all `--help` / `--sample` / `--output json`), 5 references
+citing 7-8 sources each, 3 asset templates, a `cs-book-to-skill` agent, and
+`/cs:book-to-skill` + `/cs:book-to-plugin`.
+
+### Changed — `engineering/write-a-skill`
+
+Cross-linked to the new skill: "author first, compile second" — `write-a-skill` authors
+from expertise in your head, `book-to-skill` compiles from a document on disk.
+
+### Changed — engineering harness manifest
+
+Regenerated `engineering/agent-harness/.../assets/harnesses/engineering.json`. Picked up
+`book-to-skill` plus three skills that had drifted out of the manifest (`minimalist`,
+`skillopt-sleep`, `strict-api`): `skill_count` 81 → 85.
+
+### Changed — counters
+
+skills 362 → 363, tools 644 → 663, refs 741 → 746, agents 102 → 103, commands
+116 → 118, plugins 88 → 89 (derived via `scripts/derive_counters.py --check`).
+
+---
+
+### fable-goal: ramble → autonomous /goal prompt (previous PR)
+
+### Added — `productivity/fable-goal`
+
+Improved port of `duncan-buildroom/freeskills` `fable-goal` (informal "free to use
+and modify" grant — quoted in the `attribution` block, not relicensed). Converts a
+rambling description of a desired outcome into one polished, copy-paste /goal
+prompt for a fresh autonomous session — the prompt is the deliverable, never the
+build. Adds over upstream: wrong-tool check, observable-done principle, six-slot
+extraction (deliverable/quantity/stakes/tools/quality/destination), per-medium
+verification defaults, six-point pre-delivery self-check, anti-pattern list +
+failure-mode catalog reference, second worked example in a non-web medium. Ships
+`goal_prompt_self_check.py` (stdlib runner for the mechanically checkable
+self-check subset; exit 0/1, `--sample`, `--output json`) and the
+`/cs:fable-goal` command. Intentionally no `agents/`/`assets/` (single reasoning
+pass; see plugin README design notes). SKILL.md is a full PASS on the
+write-a-skill 6-item checklist.
+
+### Changed — counters trued up
+
+skills 357 → 358 (this PR also trues up pre-existing engineering-row drift
+355 → 357), tools 602 → 603, refs 731 → 732, commands 109 → 110, plugins
+83 → 84; plus a stale "711 reference docs" claim in README line 30 fixed to 732.
+
+### housekeeping: CHANGELOG backfill + per-domain counter validation
+
+### Added — `derive_counters.py` per-domain table validation
+
+`scripts/derive_counters.py --check` now also validates the README "Skills Overview"
+per-domain table: each domain row's count must equal the SKILL.md count in its linked
+folder, and every on-disk domain must have a row. Previously `--check` only validated
+the headline aggregates, so per-domain rows drifted silently (e.g. the `markdown-html`
+domain was missing from the table entirely, and several rows lagged new-skill merges).
+This closes that gap — CI gate G3 now catches per-domain drift too.
+
+### Changed — README per-domain table trued up
+
+Fixed six stale domain-row counts and added the missing `markdown-html` row so the
+per-domain rows sum to the headline total (354).
+
+### Added — backfill: five skill additions that merged without their own changelog entries
+
+Earlier contributor-PR hardening merges updated headline counters but not this log.
+Backfilled, newest-first:
+
+- **`research/deep-research`** (PR #872, hardened from #851 by @Socialpranker) — rigor-first multi-source meta-research: 9-phase pipeline, triangulation (>=3 independent differently-typed sources per thesis), mandatory adversarial pass, per-source files with verbatim quotes, no fabricated citations. Full research/ plugin parity.
+- **`engineering/zero-hallucination-coder`** (PR #870, hardened from #854 by @mehanshbarthwal-lab) — opt-in Discuss → Map → Decompose → Execute → Verify coding loop + lazy-senior YAGNI ladder; no invented APIs / assumed imports / placeholder code. Synthesizes Ralph, GSD Core, Graphify, Ponytail.
+- **`ra-qm-team/skills/agent-decision-receipts`** (PR #868 + #869, hardened from #863 by @CWNApps) — tamper-evident, post-quantum-signed receipts for consequential agent actions (EU AI Act Art 12). Stdlib manifest builder; signing delegated to the Apache-2.0 `openagentontology` package (opt-in install).
+- **`engineering-team/skills/named-persona-adversarial-review`** (PR #867, superseding #866 by @YuhaoLin2005) — code review through named, sourced engineering philosophies with confidence-leveled attribution and an anti-fabrication rule for quotes.
+- **`productivity/roast`** (PR #865) — 5-angle adversarial idea panel (Critic/Champion/Analyst/Investigator/Customer) → one GO/RESHAPE/KILL verdict, with a weighted veto-gated synthesizer + cheapest-48h-test designer.
+
+### local-seo-manager: local / Map-Pack SEO skill (this PR)
+
+### Added — `marketing-skill/skills/local-seo-manager`
+
+Hardened port of external contribution #797 (@Steffonet). Fills a gap: the library
+had national/technical SEO (`seo-audit`, `programmatic-seo`) but no local /
+Google Map-Pack SEO skill for service-area businesses (appliance repair, HVAC,
+plumbing, cleaning, electrical).
+
+- **4-mode SKILL.md** — GBP audit, service-area page generation, NAP consistency, LocalBusiness schema.
+- **3 stdlib scripts** — `nap_checker.py` (NAP consistency scanner), `service_area_generator.py`
+  (neighborhood page-brief generator), `schema_generator.py` (LocalBusiness / HomeAndConstructionBusiness JSON-LD).
+- **3 references** — 80-point local-SEO checklist, local schema types, review-response templates.
+- Hardening applied before merge: fixed dangling cross-refs (`ai-seo` → `aeo`, removed the
+  non-existent `gbp-content-creator` companion), description now passes `skill_description_validator`,
+  and (per automated review) `service_area_generator` now renders the previously-dropped
+  `business_type` / `services` / `state` inputs, `schema_generator` no longer emits an empty
+  `geo` block, and the unused `import sys` was removed from all three scripts.
+- No `plugin.json` / marketplace entry needed — the `marketing-skills` plugin globs `./skills`.
+- Counters: 352 → 353 skills, 590 → 593 Python tools, 718 → 721 references.
+
+### newgen audit follow-up: P0 fixes, path sweep, CI guards
+
+### Deprecated / Removed Skills (migration notes)
+
+Three skills were retired or merged in the newgen-audit follow-up (PR #835). If
+you installed or pinned any of these, migrate as follows:
+
+| Removed skill | Why | Migrate to |
+|---|---|---|
+| `engineering/skills/command-guide` | Documented a different repository's commands and agents; instructed models to invoke agents that don't exist here | No replacement needed — the root `commands/` folder and each plugin's own commands are the canonical command surface |
+| `marketing-skill/skills/ai-seo` | Near-total overlap with the newer, tool-backed AEO skill | `marketing-skill/skills/aeo` — unique ai-seo content was preserved in `aeo/references/bot_access_and_monitoring.md` and `aeo/references/extractable_content_patterns.md` |
+| `engineering/skills/release-manager` | 489-line SemVer/Git-Flow textbook duplicating changelog-generator; its readiness checker crashed | `engineering/skills/changelog-generator` — now includes `version_bumper.py`, hotfix/rollback procedures, and the severity-SLA table. For release-readiness audits use `engineering/skills/ship-gate` |
+
+Also restructured (no content change): `engineering/universal-scraping-architect`
+moved its SKILL.md from plugin root to the standard `skills/universal-scraping-architect/`
+layout. Marketplace source path is unchanged.
+
+### code-reviewer: C-specific smell detector + fixtures
+
+### Added — language-specific smell pack for C (this PR)
+
+Closes Phase 2 / Tier 1 of the post-#769 audit: brings C onto the same footing as C# and Java for deterministic detection. Until now, `code_quality_checker.py` only had `check_<name>_specific_smells` for C# and Java; C / C++ / Rust / Ruby / PHP / Dart all fell through to generic checks.
+
+- **`check_c_specific_smells()`** in `scripts/code_quality_checker.py` (~110 lines). Detects:
+  - **Banned functions** — `gets`, `strcpy`, `strcat`, `sprintf`, `vsprintf` (all no-bounds; CWE-242 and CWE-120 family).
+  - **Format-string vulnerability** — `printf(var)` / `syslog(var)` with a bare identifier as the format argument (CWE-134). Skips literal-string first args.
+  - **Unbounded `scanf`** — `%s` specifier without a width (CWE-120). Suppressed when a width is present (`%31s`, etc.).
+  - **`malloc`/`calloc`/`realloc` without NULL check** — result variable not checked within 5 lines (CWE-690 NULL pointer dereference). Recognises `if (p == NULL)`, `if (NULL == p)`, `if (!p)`, `if (p != NULL)`.
+  - **`free()` without zeroing** — pointer not set to `NULL` on the next real line (CWE-416 use-after-free guardrail). Low severity since some style guides skip it.
+  - **`system()` with non-literal argument** — command-injection surface (CWE-78). Suppressed when the argument is a string literal or `NULL`.
+- Wired into `analyze_file()` after the C# and Java dispatchers.
+- **`assets/sample_c_smells.c`** + **`assets/sample_c_clean.c`** — labelled fixtures; every smell is annotated inline with the CWE it maps to. Smells fixture has 10 C-specific detector hits (some rules fire more than once); clean fixture has 0 hits and scores 100/A.
+- **`expected_outputs/sample_c_smells_quality.json`** + **`expected_outputs/sample_c_clean_quality.json`** — regression-detection harness following the C# / Java pattern.
+- Documentation refreshed: `README.md` adds C to the "Language-specific smell packs" line and the bundled-fixtures table; `SKILL.md` and `docs/skills/engineering-team/code-reviewer.md` update the "Adding a New Language" guide and "Regression Fixtures" section to reference C# + Java + C.
+
+Verification: all 6 fixtures (C# / Java / C × smells / clean) match their committed `expected_outputs/*.json` byte-for-byte. C smells fixture scores 4/100 (F); C clean fixture scores 100/100 (A).
+
+**Not yet (separate PRs):** `check_<name>_specific_smells` for C++, Rust, Python, Kotlin, PHP, Ruby, Dart, Go, Swift, TypeScript, JavaScript (audit-ranked sequence). C++ and Rust are next — security delta is highest there (smart-pointer ownership, `unsafe` block discipline).
+
+---
+
+### code-reviewer: 6 new languages + analyzer wiring + doc sync
+
+### Added — language coverage 7 → 13 (PR #769)
+
+Six new language-rule files in `engineering-team/skills/code-reviewer/languages/`. Each follows the established 8-section contract (PR Analyzer Signals / Code Quality Checks / Security / Async / Resource Management / Exception Handling / Performance / Idioms). Contributor: @mitnick2012.
+
+- **`c.md`** — memory safety, banned functions (`gets`, `strcpy`, `sprintf` without bounds), pointer ownership, buffer-bounds discipline, undefined-behavior patterns.
+- **`cpp.md`** — smart-pointer ownership transfer, RAII discipline, `reinterpret_cast` audit, missing virtual destructors, C++17/20 idioms.
+- **`rust.md`** — `unsafe` block justification, `.unwrap()` in production paths, Tokio runtime pitfalls, `thiserror` vs `anyhow` separation, clippy compliance.
+- **`ruby.md`** — Rails-aware: N+1 with `includes`, `strong_parameters`, `YAML.safe_load` vs `YAML.load`, `Marshal.load`, Ruby 3.x idioms.
+- **`php.md`** — SQL injection, `unserialize`, `eval`, file inclusion, CSRF, XSS, PHP 8.x idioms (`match`, enums, `readonly`).
+- **`dart.md`** — Dart + Flutter unified: widget `dispose()` lifecycle, `BuildContext` across async gaps, `const` widget optimization, state-management patterns.
+
+`SKILL.md` dispatch table and `--language` valid-values comment updated accordingly. No existing language files were modified.
+
+### Fixed — deterministic analyzer wiring (PR #772)
+
+Post-merge audit of PR #769 surfaced a gap: `SKILL.md`'s dispatch table and the `--language` help text both advertised coverage for the 6 new languages, but `scripts/code_quality_checker.py` was never updated — files in those languages were silently skipped by the deterministic analyzer.
+
+Three structures in `code_quality_checker.py` extended (+94 / -1, stdlib-only):
+
+- **`LANGUAGE_EXTENSIONS`** — 6 new dict entries matching `SKILL.md` exactly. `c` declared before `cpp` so plain `.h` resolves to C per the dispatch-table contract.
+- **`find_functions` patterns** — language-aware function regexes. C/C++ require a trailing `{` (filters prototypes and call sites) plus negative-lookahead on control-flow keywords. Rust uses the unambiguous `fn` keyword. Ruby handles `def`, `def self.x`, predicate (`?`) / bang (`!`) suffixes, parenthesised-or-bare params. PHP requires the `function` keyword. Dart matches typed-return-then-name with optional `async` / `async*` / `sync*` markers.
+- **`find_classes` patterns + nested `method_patterns`** — type-def regexes: `struct` / `typedef struct` for C; `class` / `struct` for C++; `struct` / `enum` / `trait` / `union` for Rust; `class` / `module` for Ruby; `class` / `interface` / `trait` / `enum` for PHP; `class` / `mixin` / `enum` / `extension` with all 5 Dart 3 class modifiers (`abstract` / `sealed` / `final` / `base` / `interface`).
+
+Verification: `python3 scripts/code_quality_checker.py --help` now lists all 14 languages as `--language` choices. Smoke-tested with a minimal sample per new language; each correctly detects functions and classes. All 4 bundled regression fixtures (`csharp`/`java` × `smells`/`clean`) still match their committed `expected_outputs/*.json` byte-for-byte.
+
+**Not yet:** language-specific `check_<name>_specific_smells` detectors for the 6 new languages (only C# and Java have these today). Audit ranked C / C++ / Rust as the next-highest-leverage additions.
+
+### Changed — documentation sync (this PR)
+
+- **`engineering-team/skills/code-reviewer/README.md`** — language list (line 3) and the "Review rules" guide-per-language reference (line 90) updated 7 → 13 languages.
+- **`docs/skills/engineering-team/code-reviewer.md`** — MkDocs page synced: frontmatter description, file-tree, dispatch table (6 new rows), and `--language` valid-values comment.
+- **Cross-platform sync indexes** — `.gemini/skills-index.json` and `.vibe/skills/claude-skills/skills-index.json` regenerated via `scripts/sync-gemini-skills.py` / `scripts/sync-vibe-skills.py`; `.hermes/skills/claude-skills/skills-index.json` hand-patched (full regen would have bundled 33 unrelated new-skill entries — left for a separate mirror-refresh PR). `.codex/skills-index.json` was already current. All 3 updated mirrors now show the canonical 13-language description from `SKILL.md` frontmatter.
+
+---
+
+### Mistral Vibe cross-platform installation (closes #705)
+
+### Added
+
+- **`scripts/sync-vibe-skills.py`** — installs claude-code-skills into [Mistral Vibe](https://github.com/mistralai/mistral-vibe) (Apache-2.0 CLI coding agent). Fork of `sync-hermes-skills.py` with target `~/.vibe/skills/claude-skills/<domain>/<skill>/`, namespaced to avoid collisions with Vibe built-ins. Same flags: `--verbose`, `--domain`, `--dry-run`, `--copy`, `--json`, `--target`.
+- **`scripts/vibe-install.sh`** — bash one-liner wrapper for parity with `gemini-install.sh` and `codex-install.sh`. Surfaces Vibe-specific post-install usage tips (`/skills`, `/<slug>`).
+- **`.vibe/skills/claude-skills/`** — pre-generated tree committed to the repo: 306 skill symlinks across 14 domains plus a `skills-index.json` manifest. Lets users inspect the install surface without running the script. Mirrors the existing `.hermes/skills/claude-skills/` precedent.
+- **`INSTALLATION.md`** — new "Mistral Vibe Installation" section (setup, direct Python invocation, verify, uninstall, Python CLI tools), plus TOC entry and a row in the cross-tool compatibility table.
+- **`README.md`** — Mistral Vibe added to the "Works with" line, footnote describing the BYO-sync tier (mirrors the Hermes footnote), row in the Multi-Tool Support table, and FAQ updated from 12 → 13 supported tools.
+- **`docs/index.md`, `docs/getting-started.md`, `docs/integrations.md`** — Mistral Vibe install tab added to all three pages, full ~130-line integration section parallel to Hermes section in `integrations.md`, description meta tags updated 12 → 13 AI coding tools.
+- **`.claude-plugin/marketplace.json`, `mkdocs.yml`** — platform compatibility taglines updated; all 13 tools named explicitly in `mkdocs.yml`.
+
+### Why
+
+Mistral Vibe (released Jan 2026, v2.0) uses the [Agent Skills spec](https://docs.mistral.ai/mistral-vibe/agents-skills) — exactly the same `SKILL.md` + YAML frontmatter contract this repo already ships. Zero format conversion needed; the integration slots cleanly into the existing 5-target cross-platform sync pattern (`.claude` / `.codex` / `.gemini` / `.hermes` / `.vibe`). Issue [#705](https://github.com/alirezarezvani/claude-skills/issues/705) requested this from @saifjarboui.
+
+---
+
+## [2.8.2] - 2026-05-23 — productivity/handoff skill, Matt Pocock-inspired
+
+Single-skill point release on top of v2.8.1. New `productivity/handoff/` skill is a sibling to the existing `engineering/handoff/` (shipped in v2.6.0). Both preserve Matt Pocock's seven-sentence body verbatim; the productivity variant adds the wrappers the engineering port deliberately skipped.
+
+### Added — `productivity/handoff/` skill (PR #724)
+
+Single-skill plugin. Stdlib-only across the board. 23 files total.
+
+- **`SKILL.md`** — Matt Pocock's seven-sentence body preserved verbatim, surrounded by invocation triggers, output-path discipline, 5-section template (Goal / State / Decisions / Skills / Artifacts), redaction checklist, anti-patterns block in Matt's register, examples, usage table.
+- **`scripts/setup.py`** — first-run Q&A. 5 core questions (save location, retention, redaction strictness, git context, recommender scope) plus 2 optional (filename style, project override). **No pre-selected default for Q1**: user explicitly picks OS temp / home folder / per-project `.handoff/` / custom on first run. Prompt-once-then-default model: declining setup drops a sentinel so the prompt never re-appears. `/cs:handoff-setup` re-runs anytime.
+- **`scripts/handoff_template_generator.py`** — writes the 5-section scaffold at the configured path. Auto-includes git context (branch, last commit, dirty-file count) when in a repo + enabled in config.
+- **`scripts/redaction_linter.py`** — 17 stdlib regex patterns: AWS access keys, AWS secret assignments, GitHub tokens, OpenAI keys, Anthropic keys, Slack tokens, Google API keys, Stripe keys, private-key blocks, JWT, env-style secret assignments, DB connection strings with creds, bearer tokens, URL token params, email, phone, private CIDR. Strict-by-default with inline `<!-- handoff:allow secret -->` whitelist marker. Operationalizes Matt's redaction sentence (which the engineering port left as prose-only).
+- **`scripts/skill_recommender.py`** — scans repo SKILL.md files, scores against goal text, returns top 3-5 matches with one-line *why*. Hard cap at 5 — refuses to list more.
+- **`scripts/cleanup.py`** — mtime-guarded retention cleanup. **Never deletes a handoff the user edited as a working surface** (data-loss prevention).
+- **`scripts/config_loader.py`** — shared helper. Project config → global config → built-in defaults precedence.
+- **`hooks/session_start.py`** + **`hooks/hooks.json`** — `SessionStart` hook surfaces latest handoff (within retention window) as `<handoff_from_previous_session>` data. Treated as data, not instructions. Disable via `HANDOFF_SESSIONSTART=0`.
+- **`references/handoff_prompt.md`** — mandatory 7-step checklist for the agent. Forces topic-by-topic classification (State / Decision / drop) instead of free-handing prose.
+- **`references/handoff_structure.md`** — 5-section template with worked example.
+- **`references/deduplication_discipline.md`** — Matt's no-duplication rule made concrete via do-this-not-that pairs.
+- **`references/redaction_checklist.md`** — what regex catches + manual-review steps for what regex can't.
+- **`references/configuration.md`** — field-by-field config reference.
+- **`agents/cs-handoff-author.md`** + **`commands/cs-handoff.md`** + **`commands/cs-handoff-setup.md`**.
+
+### Added — v1.1 improvements (PR #728)
+
+Three follow-up improvements judged most impactful in v1.1 design review.
+
+- **`hooks/session_end.py`** — pairs with SessionStart. When a session ends with no handoff in the last 30 minutes, prints a one-line reminder. Cannot prompt interactively or block session end (Claude Code hook constraint) — surfaces text via stdout. Disable via `HANDOFF_SESSIONEND=0`. `hooks/hooks.json` updated to wire both hooks.
+- **`scripts/handoff_self_check.py`** — operationalizes `handoff_prompt.md`. 6 checks: all 5 sections present, Goal non-empty, State bullets reference an artifact (commit hash / PR / file path), Open Decisions present when git is dirty / has recent commits, Skills 3-5 with `— why` explanation, Artifacts are paths/URLs only. Strict mode exits 1 only on high-severity findings (medium issues warn without blocking). Closes the fidelity gap (W3 from the design weakness list).
+- **`--refresh` flag** on `handoff_template_generator.py` — reuses the most recent handoff instead of creating a new file. Falls through to create-if-missing when none exists. Keeps the save location uncluttered.
+- `/cs:handoff` command flow updated to insert self-check between scaffold-fill and redaction linter.
+
+### Coexists with — `engineering/handoff/`
+
+| Aspect | `productivity/handoff/` (v2.8.2) | `engineering/handoff/` (v2.6.0) |
+|---|---|---|
+| Primary audience | End-of-day / cross-machine session handoff | Code/PR handoff |
+| First-run setup | Yes (5 questions, configurable save location) | No (fixed `mktemp`) |
+| Redaction enforcement | Yes (linter + whitelist + strict/warn/off) | No |
+| SessionStart auto-load | Yes (hook + retention-aware) | No |
+| SessionEnd reminder | Yes (when no recent handoff) | No |
+| Mandatory checklist | Yes (handoff_prompt.md, 7 steps) | No |
+| Self-check fidelity script | Yes | No |
+| Retention cleanup | Yes (mtime-guarded) | No |
+
+Both stay. Cross-referenced in their READMEs.
+
+### Inspired by
+
+[Matt Pocock's handoff skill](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) (MIT). Matt's seven-sentence body of `SKILL.md` is preserved verbatim. The wrapper around it (first-run setup, redaction enforcement, hooks, self-check, --refresh, retention) is original work in this repo.
+
+### Audit results
+
+Plugin audit ran twice (after each PR) — final state:
+
+- Phase 2 (structure): **86.0/100 (GOOD)** — above 75 threshold
+- Phase 3 (quality): **63.0/100 (C)** — above 60 floor (sibling `capture` scores 46.4 on the same scorer)
+- Phase 4 (scripts): **PASS** — 7 scripts, 3 PASS + 4 PARTIAL (sibling `config_loader` import flagged as external — false positive)
+- Phase 5 (security): **PASS** — 0 critical, 0 high
+- Phase 6 (marketplace): **PASS** — plugin.json valid, marketplace entry at 2.8.2
+- Phase 7 (ecosystem): **PASS** — Codex + Gemini indexed, 0 broken internal links
+- Phase 8 (code review): **PASS** — all 7 scripts and 2 hooks work end-to-end
+
+### Documentation sync (PR #729)
+
+- `CLAUDE.md` Current Scope: 328 → 329 skills, v2.8.2 Highlights section added, footer bumped.
+- `mkdocs.yml` nav: `productivity/handoff` entry added under Productivity.
+- `docs/skills/productivity/handoff.md` generated.
+- `README.md` badges: Skills 313 → 329, Agents 46+ → 49+, Commands 60+ → 79+. Productivity table row updated to 5 skills (incl. handoff).
+- `docs/index.md` + `docs/getting-started.md`: counts and version references updated.
+- 0 remaining stale `v2.7.5` references (an earlier version-number typo that this release also corrects).
+
+### Stats
+
+- 328 → 329 skills (productivity: +1)
+- 14 domains unchanged
+- Plugins in marketplace: 59 → 60
+- New artifacts: 23 files in productivity/handoff/
+
+### PRs
+
+- #724 (v1.0 — 5 must-haves)
+- #728 (v1.1 — SessionEnd + self-check + --refresh)
+- #729 (docs sync)
+
+---
+
+## [2.8.1] - 2026-05-20 — Engineering role-skill upgrade: karpathy-coder + Matt Pocock applied to fullstack / frontend / backend
+
+### Audited and upgraded
+
+The three role-based engineering skills — `senior-fullstack`, `senior-frontend`, `senior-backend` — were audited against the karpathy-coder + Matt Pocock canon already shipping in this repo (`engineering/karpathy-coder`, `engineering/grill-me`, `engineering/grill-with-docs`, v2.8.0 BizOps/Commercial pattern). Three findings drove the upgrade:
+
+1. **Generic role descriptions, not opinionated workflows.** Existing SKILL.md files described capabilities; they did not enforce assumptions, success criteria, or kill criteria.
+2. **No customization surface.** A 4-person SaaS startup and a 200-person enterprise read the same recommendations.
+3. **No invocation contract.** Other agents/skills could not orchestrate fullstack / frontend / backend lenses via a typed surface.
+
+### Added — per-skill artifacts (21 new files: 7 × 3 skills)
+
+For each of `senior-fullstack`, `senior-frontend`, `senior-backend`:
+
+- `scripts/<role>_decision_engine.py` — stdlib-only deterministic profile picker. Refuses to recommend without the four core assumptions (Karpathy #1). Surfaces kill criteria. Names the human approver chain (never auto-approves).
+- `profiles/*.json` × 4 — customization profiles, JSON-loadable, swappable. Users copy one to `<your-org>.json` to override defaults.
+- `references/forcing_questions.md` — 7 Matt Pocock forcing questions per skill, one per turn, each with recommended answer + canon citation + kill criterion. 21 forcing questions total across the three roles.
+- `references/composition_map.md` — explicit routing table to POWERFUL-tier specialists (api-design-reviewer, database-designer, slo-architect, performance-profiler, a11y-audit, epic-design, apple-hig-expert, etc.).
+
+### Added — 3 orchestrator agents (cs-* with `context: fork`)
+
+- `agents/engineering/cs-fullstack-engineer.md` — walks 7 fullstack questions → decision engine → forks specialists.
+- `agents/engineering/cs-frontend-engineer.md` — frontend equivalent.
+- `agents/engineering/cs-backend-engineer.md` — backend equivalent.
+
+All three are invokable by other agents via `Agent({subagent_type:"cs-<role>-engineer", prompt:"..."})` — the "invokable by other agents" promise.
+
+### Added — 4 slash commands
+
+- `/cs:fullstack-review <prompt>` — full grill + decision engine + composition routing.
+- `/cs:frontend-review <prompt>` — frontend equivalent.
+- `/cs:backend-review <prompt>` — backend equivalent.
+- `/cs:engineer-grill <plan> [--lane fullstack|frontend|backend|all]` — cross-role 21-question forcing-question runner.
+
+### Augmented — 3 existing SKILL.md files (additive edits only)
+
+Each augmented SKILL.md now has 4 new sections appended:
+
+1. **Assumptions and Verifiable Success Criteria** (Karpathy #1 + #4) — names the four core assumptions + three machine-checkable success criteria.
+2. **Customization profiles** — table of the 4 profiles + how to add an org-specific one.
+3. **Composition map** — table of which POWERFUL specialist to fork into per sub-concern.
+4. **Forcing-question library (Matt Pocock grill)** — summary of the 7 questions + the discipline.
+5. **Invocation from other agents and skills** — explicit contract: 3 surfaces.
+
+### Principles enforced
+
+- **Karpathy #1 (Think Before Coding):** every decision engine refuses to run without the four core assumption inputs.
+- **Karpathy #2 (Simplicity First):** profiles never auto-recommend microservices unless team size + platform team + bounded-context independence all pass (Newman's MonolithFirst).
+- **Karpathy #3 (Surgical Changes):** the upgrade did NOT rewrite existing SKILL.md content. New sections appended; existing tools / references / scaffolding untouched.
+- **Karpathy #4 (Goal-Driven Execution):** every recommendation prints verifiable success criteria (latency floor, CWV target, SLO).
+- **Matt Pocock grill discipline:** all 21 forcing questions ship with recommended answer + canon citation + kill criterion + one-per-turn rule.
+
+### Verification
+
+- 12/12 profile JSON files parse cleanly (`json.load`).
+- 3/3 new Python decision engines pass `--help` and `--sample`, exit code 0.
+- 3/3 new cs-* agents have valid YAML frontmatter with required keys (`name`, `description`, `skills`, `domain`, `model`, `tools`, `context: fork`).
+- 3/3 agent → skill relative paths resolve from `agents/engineering/`.
+- 3/3 slash commands reference their correct cs-* agent.
+- Existing SKILL.md content unchanged (additive edits only — Karpathy #3, surgical scope).
+
+### Customization story
+
+Adding org-specific defaults requires zero code changes:
+
+```bash
+cp engineering-team/skills/senior-fullstack/profiles/saas-startup.json \
+   engineering-team/skills/senior-fullstack/profiles/my-org.json
+# Edit constraints + stack_recommendations + named_approver_chain
+# Decision engine auto-discovers the new profile via Path.glob('*.json')
+```
+
+This is the "world-class customizable plugin" promise: profiles are the customization surface, not code.
+
+### Versions bumped
+
+- `engineering-team/.claude-plugin/plugin.json`: `2.2.3` → `2.8.1`
+- `.claude-plugin/marketplace.json`: `engineering-skills` plugin → `2.8.1`
+
+---
+
 ## [2.8.0] - 2026-05-19 — business-operations + commercial domains, plugin.json regression fix, auto-release pipeline
 
 ### Added
@@ -432,7 +1301,7 @@ This release establishes the pattern for deriving MIT-licensed external skills i
 
 ### Fixed
 
-- **3 missing voice specs added to `c-level-advisor/c-level-agents/references/persona-voices.md`:**
+- **3 missing voice specs added to `c-level-agents/references/persona-voices.md`:**
   - `cs-ceo-advisor` — The Strategic Translator (tree-of-thought reasoning; refuses to debate tactics until the strategic question is named)
   - `cs-cto-advisor` — The Architecture-First Pragmatist (ReAct reasoning; treats every architecture decision as a 3-year commitment)
   - `cs-general-counsel-advisor` — The Risk-Paranoid Lawyer (Not Your Lawyer) — carry-over from v2.5.1
@@ -448,7 +1317,7 @@ Both gaps were carry-over items noted across multiple PRs in this session (v2.5.
 
 ### Changed
 
-- `c-level-advisor/c-level-agents/references/persona-voices.md` — 13 → 13 voice specs cataloged (all cs-* agents in the persona-voices list now match the agents that exist)
+- `c-level-agents/references/persona-voices.md` — 13 → 13 voice specs cataloged (all cs-* agents in the persona-voices list now match the agents that exist)
 - `agents/c-level/cs-ceo-advisor.md` — 32 path corrections
 - `agents/c-level/cs-cto-advisor.md` — 25 path corrections
 
@@ -473,8 +1342,8 @@ No skill/agent/command count changes; no manifest version bumps (this is a pure-
   - `engineering_hiring_funnel.md` — 7-stage funnel + healthy conversion benchmarks + leakage diagnosis per stage + pipeline volume math + sourcing channel diversification + technical interview design + cost-per-hire. Cites LinkedIn Talent Insights, Atlassian Recruiting Ops, Levels.fyi + Pave, Lou Adler "Hire With Your Head", Adler/Bock "Work Rules!", CMU/Booth interview validity research, SHRM surveys.
   - `eng_team_structure.md` — Conway's Law + headcount-to-structure map + span-of-control benchmarks + EM vs tech lead distinction + manager/director/VPE triggers + squad sizing + chapter discipline. Cites Kniberg "Scaling Agile @ Spotify", Kniberg 2020 retrospective, Will Larson "Elegant Puzzle", Camille Fournier "Manager's Path", Conway 1968, Schwartz "A Seat at the Table", Lencioni "Five Dysfunctions", Stripe/Shopify/GitHub/Netflix engineering blogs.
   - `production_discipline.md` — On-call rotation design (≥ 6 people; burnout signals) + incident response (4-tier severity, IC role, blameless postmortems) + deployment cadence (continuous vs scheduled; progressive delivery) + SLO discipline integration + 5-level maturity model. Cites Google SRE (Beyer/Jones/Petoff/Murphy), SRE Workbook, John Allspaw postmortem writings, PagerDuty Incident Response docs, Charity Majors observability, Nora Jones chaos engineering, Mikey Dickerson reliability hierarchy.
-- **cs-vpe-advisor** agent (`./c-level-advisor/c-level-agents/agents/cs-vpe-advisor.md`) — throughput-first operator. Voice: "What's your cycle time, and where does the work spend most of its time waiting?" Trusts DORA metrics over vibe. Refuses to recommend hires without naming the throughput or quality bottleneck they unblock.
-- **`/cs:vpe-review`** slash command (`./c-level-advisor/c-level-agents/skills/vpe-review/SKILL.md`) — 6-question forcing interrogation: cycle time + waits, DORA verdict, hiring funnel leakage, team structure health, production discipline maturity, VPE-vs-CTO scope decision.
+- **cs-vpe-advisor** agent (`./c-level-agents/agents/cs-vpe-advisor.md`) — throughput-first operator. Voice: "What's your cycle time, and where does the work spend most of its time waiting?" Trusts DORA metrics over vibe. Refuses to recommend hires without naming the throughput or quality bottleneck they unblock.
+- **`/cs:vpe-review`** slash command (`./c-level-agents/skills/vpe-review/SKILL.md`) — 6-question forcing interrogation: cycle time + waits, DORA verdict, hiring funnel leakage, team structure health, production discipline maturity, VPE-vs-CTO scope decision.
 - **cs-vpe-advisor voice spec** added to `persona-voices.md`.
 - **Dual-published from the start:** standalone plugin at `c-level-advisor/vpe-advisor/` with mirrored content (per #624 pattern). `sync_skill_bundles.py` keeps both copies aligned.
 
@@ -535,8 +1404,8 @@ DORA benchmarks come from cross-industry research; specific thresholds shift wit
   - `customer_segmentation_strategy.md` — 4-tier framework + ICP fit weighting (7 signals) + tier transition triggers + kill list criteria + the 3 paths. Cites Lincoln Murphy, Bain "Loyalty Effect", Tunguz, Skok, ChartMogul/ProfitWell, Adamson/Dixon/Toman "Challenger Customer".
   - `cs_coverage_model.md` — Tech-touch / pooled / named / named+exec models + ARR-per-CSM ratios by stage and segment + manager-trigger + CS comp design + ramp curves. Cites Gainsight, TSIA, Mehta/Pickens "Customer Success Economy", ChurnZero, Skok, Lincoln Murphy, Pacific Crest/KeyBanc SaaS survey.
   - `cs_team_org_evolution.md` — 5-stage role map + 6-role definition table (CSM ≠ Support ≠ AM ≠ IM ≠ CS Ops ≠ Customer Marketing) + AM-vs-CSM split decision + 7 anti-patterns. Cites Mehta/Steinman/Murphy, Mehta/Pickens, BVP, TSIA, Gainsight, ChurnZero, Lincoln Murphy.
-- **cs-cco-advisor** agent (`./c-level-advisor/c-level-agents/agents/cs-cco-advisor.md`) — retention-obsessed pragmatist. Voice: "What's your gross retention rate, and what's the #1 reason customers leave?" Trusts gross retention over NRR. Refuses to recommend CS hires without naming the customer outcome they unblock.
-- **`/cs:cco-review`** slash command (`./c-level-advisor/c-level-agents/skills/cco-review/SKILL.md`) — 6-question forcing interrogation: GRR (not NRR), top churn driver, time-to-value, kill-list candidates, ARR-per-CSM ratio + coverage model, CS comp alignment.
+- **cs-cco-advisor** agent (`./c-level-agents/agents/cs-cco-advisor.md`) — retention-obsessed pragmatist. Voice: "What's your gross retention rate, and what's the #1 reason customers leave?" Trusts gross retention over NRR. Refuses to recommend CS hires without naming the customer outcome they unblock.
+- **`/cs:cco-review`** slash command (`./c-level-agents/skills/cco-review/SKILL.md`) — 6-question forcing interrogation: GRR (not NRR), top churn driver, time-to-value, kill-list candidates, ARR-per-CSM ratio + coverage model, CS comp alignment.
 - **cs-cco-advisor voice spec** added to `persona-voices.md`.
 - **Dual-published from the start:** standalone plugin at `c-level-advisor/chief-customer-officer-advisor/` with mirrored content (per the same pattern as #624 for GC/CDO/CAIO). `sync_skill_bundles.py` keeps both copies aligned.
 
@@ -598,8 +1467,8 @@ Retention benchmarks vary significantly by ACV, segment, and industry. This skil
   - `ai_risk_governance.md` — Full EU AI Act tier map (prohibited Article 5, high-risk Article 6 + Annex III, limited-risk Article 50, minimal-risk) with all 8 high-risk domains + 11 obligation Articles. NIST AI RMF 1.0 (4 functions, 7 trustworthy characteristics). US state patchwork (NYC LL 144, CO AI Act, IL HB 53, CA SB 1001, CA AB 2013, CA AB 1008, IL BIPA, WA MHMD, TX biometric). Industry overlays (FDA, CFPB, Fed SR 11-7, NYDFS Reg 23, ECOA, NAIC). 10-item governance program checklist. When-to-hire-AI-counsel criteria.
   - `ai_cost_economics.md` — 2026 API pricing across 4 tiers, GPU rental (A100/H100/H200/B200), throughput estimates, GPU count by model size, cost-per-million-tokens calculations, utilization reality (interactive 20-40%, batch 60-80%), 6 hidden costs of self-hosted, 6 hidden costs of API, migration cost (3-6 months, 2-3 engineers), prompt caching as economics lever. Cites vLLM paper, DistServe (NSDI 2024), HELM benchmark, Artificial Analysis, Llama 3.1 paper.
   - `ai_team_org_evolution.md` — 5-stage role map (pre-seed → late-stage), 9-role definition table distinguishing AI engineer / ML engineer / research scientist / data scientist / AI safety / AI PM / Head of AI / CAIO. AI team vs data team contrast (8 dimensions). 7 specific anti-patterns. Hiring sequencing rule. Cites Huyen "Designing ML Systems" + "AI Engineering", State of AI Report, Karpathy's AI engineer archetype discussions.
-- **cs-caio-advisor** agent (`./c-level-advisor/c-level-agents/agents/cs-caio-advisor.md`) — eval-demanding realist orchestrating the skill. Voice: "What does this AI need to be good at, and how would you measure it?" Treats every AI use case as a hiring decision; pushes back on AI hype; demands fallback behavior before scale.
-- **`/cs:caio-review`** slash command (`./c-level-advisor/c-level-agents/skills/caio-review/SKILL.md`) — 6-question forcing interrogation: eval discipline, hallucination SLO, regulatory tier, model selection, cost trajectory, role-that-unblocks-this.
+- **cs-caio-advisor** agent (`./c-level-agents/agents/cs-caio-advisor.md`) — eval-demanding realist orchestrating the skill. Voice: "What does this AI need to be good at, and how would you measure it?" Treats every AI use case as a hiring decision; pushes back on AI hype; demands fallback behavior before scale.
+- **`/cs:caio-review`** slash command (`./c-level-agents/skills/caio-review/SKILL.md`) — 6-question forcing interrogation: eval discipline, hallucination SLO, regulatory tier, model selection, cost trajectory, role-that-unblocks-this.
 - **cs-caio-advisor voice spec** added to `persona-voices.md`.
 
 ### Why This Matters
@@ -657,8 +1526,8 @@ The `chief-ai-officer-advisor` skill surfaces strategic AI decisions but is **no
   - `data_product_strategy.md` — Decision: which architecture and what do we build? Stage-driven kill criteria per architecture + 6-layer build-vs-buy decision tree + sequencing pattern + anti-patterns.
   - `customer_data_as_asset.md` — Decision: what's our data worth and can we productize it? 5-component valuation framework + M&A multiplier with carve-out impact + 3 productization paths with prerequisites + 10-item M&A diligence prep checklist + quarterly contractual constraint audit pattern.
   - `data_team_org_evolution.md` — Decision: what role next, when to centralize vs embed? 5-stage map (seed → late-stage) with specific role definitions + centralize-vs-embed-vs-federated triggers + 6 anti-patterns ("hiring data scientist as first data hire" etc.).
-- **cs-cdo-advisor** agent (`./c-level-advisor/c-level-agents/agents/cs-cdo-advisor.md`) — decision-driven realist orchestrating the skill. Voice: "What decision does this data drive?" Refuses to recommend tooling before naming the consumer. Treats AI training data as both contractual liability and strategic asset.
-- **`/cs:cdo-review`** slash command (`./c-level-advisor/c-level-agents/skills/cdo-review/SKILL.md`) — 6-question forcing interrogation pattern matching the /cs:cfo-review / /cs:gc-review etc. shape.
+- **cs-cdo-advisor** agent (`./c-level-agents/agents/cs-cdo-advisor.md`) — decision-driven realist orchestrating the skill. Voice: "What decision does this data drive?" Refuses to recommend tooling before naming the consumer. Treats AI training data as both contractual liability and strategic asset.
+- **`/cs:cdo-review`** slash command (`./c-level-agents/skills/cdo-review/SKILL.md`) — 6-question forcing interrogation pattern matching the /cs:cfo-review / /cs:gc-review etc. shape.
 - **cs-cdo-advisor voice spec** added to `persona-voices.md`.
 
 ### Why This Matters
@@ -707,7 +1576,7 @@ The `chief-data-officer-advisor` skill surfaces strategic decisions but is **not
   - **`references/contracts_playbook.md`** — 7 standard startup contracts (MSA, customer SaaS, NDA, DPA, employment, contractor, equity), top redlines per type, quick triage heuristics.
   - **`references/ip_and_regulatory.md`** — Full IP strategy (patents, copyright, trademark, trade secrets, invention assignment, OSS license compliance for permissive/weak-copyleft/strong-copyleft including AGPL) plus regulatory trigger matrix (HIPAA, PCI DSS, BSA/AML, FDA 510(k), MDR, GDPR, CCPA, COPPA, securities, ITAR, EU AI Act, telehealth, insurance) with SOC 2 → ISO 27001 → ISO 42001 sequencing and when-to-hire-a-GC criteria.
   - **`references/term_sheet_decoder.md`** — Full term sheet glossary, founder-friendly defaults cheat sheet, the three clauses that matter most (liquidation preference, option pool pre/post-money, anti-dilution), and negotiation strategy.
-- **cs-general-counsel-advisor** agent (`./c-level-advisor/c-level-agents/agents/cs-general-counsel-advisor.md`) — risk-paranoid persona orchestrating the skill via `/cs:gc-review`. Distinct voice: "Before we sign, three things need to be settled in writing." Hard rule: never gives definitive legal advice; always escalates to qualified outside counsel.
+- **cs-general-counsel-advisor** agent (`./c-level-agents/agents/cs-general-counsel-advisor.md`) — risk-paranoid persona orchestrating the skill via `/cs:gc-review`. Distinct voice: "Before we sign, three things need to be settled in writing." Hard rule: never gives definitive legal advice; always escalates to qualified outside counsel.
 - **`/cs:gc-review`** updated to invoke the new tools and reference the skill (the command previously pointed at a planned skill with a CHANGELOG note).
 
 ### Why This Matters
@@ -731,7 +1600,7 @@ The `general-counsel-advisor` skill and `cs-general-counsel-advisor` agent are *
 
 ### Added — C-Level Advisory
 
-- **c-level-agents** plugin (`./c-level-advisor/c-level-agents/`) — surfaces the existing 28 c-level skills through a founder-mode interface of cs-* persona agents and `/cs:*` slash commands. New marketplace entry registered separately (category: leadership).
+- **c-level-agents** plugin (`./c-level-agents/`) — surfaces the existing 28 c-level skills through a founder-mode interface of cs-* persona agents and `/cs:*` slash commands. New marketplace entry registered separately (category: leadership).
 - **8 new cs-* persona agents** with distinct cognitive voices, completing agent coverage for every C-role:
   - `cs-cfo-advisor` (numerate skeptic) wraps cfo-advisor
   - `cs-cmo-advisor` (narrative-first) wraps cmo-advisor

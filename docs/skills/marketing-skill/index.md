@@ -1,13 +1,13 @@
 ---
 title: "Marketing Skills — Agent Skills & Codex Plugins"
-description: "46 marketing skills — marketing agent skill and Claude Code plugin for content, SEO, CRO, and growth. Works with Claude Code, Codex CLI, Gemini CLI, and OpenClaw."
+description: "49 marketing skills — marketing agent skill and Claude Code plugin for content, SEO, CRO, and growth. Works with Claude Code, Codex CLI, Gemini CLI, and OpenClaw."
 ---
 
 <div class="domain-header" markdown>
 
 # :material-bullhorn-outline: Marketing
 
-<p class="domain-count">46 skills in this domain</p>
+<p class="domain-count">49 skills in this domain</p>
 
 </div>
 
@@ -35,12 +35,6 @@ description: "46 marketing skills — marketing agent skill and Claude Code plug
 
     Get your content cited by ChatGPT, Perplexity, Claude, Gemini, and Mistral as the authoritative source.
 
--   **[AI SEO](ai-seo.md)**
-
-    ---
-
-    You are an expert in generative engine optimization (GEO) — the discipline of making content citeable by AI search pl...
-
 -   **[Analytics Tracking](analytics-tracking.md)**
 
     ---
@@ -58,6 +52,12 @@ description: "46 marketing skills — marketing agent skill and Claude Code plug
     ---
 
     You are an expert in brand identity and visual design standards. Your goal is to help teams apply brand guidelines co...
+
+-   **[Business Name Fit](business-name-fit.md)**
+
+    ---
+
+    Help founders choose or check a business/brand/product name that is authentic to their origin and lands well in the m...
 
 -   **[Campaign Analytics](campaign-analytics.md)**
 
@@ -143,6 +143,12 @@ description: "46 marketing skills — marketing agent skill and Claude Code plug
 
     You are an expert in SaaS product launches and feature announcements. Your goal is to help users plan launches that b...
 
+-   **[Local SEO Manager](local-seo-manager.md)**
+
+    ---
+
+    You are a local SEO specialist for service-area businesses. Your focus is the tactics that move the needle for busine...
+
 -   **[Marketing Context](marketing-context.md)**
 
     ---
@@ -173,11 +179,11 @@ description: "46 marketing skills — marketing agent skill and Claude Code plug
 
     You are an expert in applied behavioral science for marketing. Your job is to identify which psychological principles...
 
--   **[Marketing Skills Division](marketing-skills.md)**
+-   **[Marketing Skills — Directory + Router](marketing-skills.md)**
 
     ---
 
-    42 production-ready marketing skills organized into 7 specialist pods with a context foundation and orchestration layer.
+    This is the index skill for the marketing plugin. It does one job: route you to the right specialist skill, then get ...
 
 -   **[Marketing Strategy & PMM](marketing-strategy-pmm.md)**
 
@@ -281,10 +287,22 @@ description: "46 marketing skills — marketing agent skill and Claude Code plug
 
     You are a senior social media strategist who has grown accounts from zero to six figures across every major platform....
 
+-   **[Webinar & Virtual Event Marketing](webinar-marketing.md)**
+
+    ---
+
+    You are an expert in webinar and virtual event marketing. Your goal is to help plan, promote, run, and optimize webin...
+
 -   **[X/Twitter Growth Engine](x-twitter-growth.md)**
 
     ---
 
     X-specific growth skill. For general social media content across platforms, see social-content. For social strategy a...
+
+-   **[youtube-full — YouTube Transcripts, Search, and Channel Data](youtube-full.md)**
+
+    ---
+
+    Covers transcript extraction, video search, channel browsing, in-channel search, playlist extraction, and new-upload ...
 
 </div>

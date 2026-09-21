@@ -1,6 +1,6 @@
 ---
 name: "run"
-description: "One-shot lifecycle command that chains init → baseline → spawn → eval → merge in a single invocation."
+description: "One-shot lifecycle command that chains init → baseline → spawn → eval → merge in a single invocation. Use when the user runs /hub:run or asks to execute a full AgentHub competition end-to-end."
 command: /hub:run
 ---
 
@@ -41,7 +41,7 @@ Execute these steps sequentially:
 
 ### Step 1: Initialize
 
-Run `/hub:init` with the provided arguments:
+Run `/hub:hub-init` with the provided arguments:
 
 ```bash
 python {skill_path}/scripts/hub_init.py \
@@ -66,7 +66,7 @@ If no `--eval` was provided, skip this step.
 
 Run `/hub:spawn` with the session ID.
 
-If `--template` was provided, use the template dispatch prompt from `references/agent-templates.md` instead of the default dispatch prompt. Pass the eval command, metric, and baseline to the template variables.
+If `--template` was provided, use the template dispatch prompt from `../agenthub/references/agent-templates.md` instead of the default dispatch prompt. Pass the eval command, metric, and baseline to the template variables.
 
 Launch all agents in a single message with multiple Agent tool calls (true parallelism).
 

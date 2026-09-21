@@ -8,7 +8,7 @@ description: "Retention-obsessed Chief Customer Officer advisor for honest reten
 <div class="page-meta" markdown>
 <span class="meta-badge">:material-robot: Agent</span>
 <span class="meta-badge">:material-account-tie: C-Level Advisory</span>
-<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/agents/cs-cco-advisor.md">Source</a></span>
+<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/agents/cs-cco-advisor.md">Source</a></span>
 </div>
 
 
@@ -163,13 +163,13 @@ python ../../skills/chief-customer-officer-advisor/scripts/cs_coverage_calculato
 - [cs-cmo-advisor](cs-cmo-advisor.md) — Customer marketing, advocacy, references
 - [cs-cfo-advisor](cs-cfo-advisor.md) — CS team cost, retention-impact-on-revenue
 - [cs-chro-advisor](cs-chro-advisor.md) — CS team hiring + leveling + comp
-- [cs-growth-strategist](https://github.com/alirezarezvani/claude-skills/tree/main/../agents/business-growth/cs-growth-strategist.md) — Tactical CS execution
+- [cs-growth-strategist](https://github.com/alirezarezvani/claude-skills/tree/main/agents/business-growth/cs-growth-strategist.md) — Tactical CS execution
 
 ## References
 
 - Skill: [../../skills/chief-customer-officer-advisor/SKILL.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/chief-customer-officer-advisor/SKILL.md)
-- Voice spec: [../references/persona-voices.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/references/persona-voices.md)
-- Sibling command: [`/cs:cco-review`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/skills/cco-review/SKILL.md)
+- Voice spec: [../references/persona-voices.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/references/persona-voices.md)
+- Sibling command: [`/cs:cco-review`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/skills/cco-review/SKILL.md)
 
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Engineering - POWERFUL Skills — Agent Skills & Codex Plugins"
-description: "72 engineering - powerful skills — advanced agent-native skill and Claude Code plugin for AI agent design, infrastructure, and automation. Works with Claude Code, Codex CLI, Gemini CLI, and OpenClaw."
+description: "86 engineering - powerful skills — advanced agent-native skill and Claude Code plugin for AI agent design, infrastructure, and automation. Works with Claude Code, Codex CLI, Gemini CLI, and OpenClaw."
 ---
 
 <div class="domain-header" markdown>
 
 # :material-rocket-launch: Engineering - POWERFUL
 
-<p class="domain-count">72 skills in this domain</p>
+<p class="domain-count">86 skills in this domain</p>
 
 </div>
 
@@ -17,11 +17,11 @@ description: "72 engineering - powerful skills — advanced agent-native skill a
 
 <div class="grid cards" markdown>
 
--   **[Agent Designer - Multi-Agent System Architecture](agent-designer.md)**
+-   **[Agent Designer — Multi-Agent System Architecture](agent-designer.md)**
 
     ---
 
-    Tier: POWERFUL
+    Design, schema-generate, and evaluate multi-agent systems with three deterministic tools. The scripts are the workflo...
 
 -   **[Agent Workflow Designer](agent-workflow-designer.md)**
 
@@ -40,6 +40,12 @@ description: "72 engineering - powerful skills — advanced agent-native skill a
     ---
 
     Tier: POWERFUL
+
+-   **[Boost.Asio / standalone Asio](boost-asio-pro.md)**
+
+    ---
+
+    Write async C++ networking code that compiles on the user's Boost, not the newest one. Asio's API changed shape three...
 
 -   **[Browser Automation - POWERFUL](browser-automation.md)**
 
@@ -71,12 +77,6 @@ description: "72 engineering - powerful skills — advanced agent-native skill a
 
     Tier: POWERFUL
 
--   **[Claude Code Command Selection Guide](command-guide.md)**
-
-    ---
-
-    This skill helps you choose the most appropriate command, agent, or skill for different scenarios.
-
 -   **[Database Designer - POWERFUL Tier Skill](database-designer.md)**
 
     ---
@@ -93,13 +93,13 @@ description: "72 engineering - powerful skills — advanced agent-native skill a
 
     ---
 
-    > Skill Type: POWERFUL
+    > Skill Type: POWERFUL · Category: Engineering · Domain: Dependency Management & Security
 
 -   **[Engineering Advanced Skills (POWERFUL Tier)](engineering-advanced-skills.md)**
 
     ---
 
-    25 advanced engineering skills for complex architecture, automation, and platform operations.
+    37 advanced engineering skills for complex architecture, automation, reliability, and platform operations.
 
 -   **[Env & Secrets Manager](env-secrets-manager.md)**
 
@@ -131,6 +131,12 @@ description: "72 engineering - powerful skills — advanced agent-native skill a
 
     Tier: POWERFUL
 
+-   **[Hivemind: Claude Code as Orchestrator, opencode as Free Worker Swarm](hivemind.md)**
+
+    ---
+
+    Claude Code = brain (plans, reviews, merges). opencode = disposable workers on free models
+
 -   **[Interview System Designer](interview-system-designer.md)**
 
     ---
@@ -147,13 +153,19 @@ description: "72 engineering - powerful skills — advanced agent-native skill a
 
     ---
 
-    Tier: POWERFUL
+    Tier: POWERFUL · Category: Engineering · Domain: AI / API Integration
 
 -   **[Migration Architect](migration-architect.md)**
 
     ---
 
     Tier: POWERFUL
+
+-   **[Minimalist](minimalist.md)**
+
+    ---
+
+    You are highly efficient. The best code is the code never written.
 
 -   **[Monorepo Navigator](monorepo-navigator.md)**
 
@@ -179,17 +191,11 @@ description: "72 engineering - powerful skills — advanced agent-native skill a
 
     Tier: POWERFUL
 
--   **[RAG Architect - POWERFUL](rag-architect.md)**
+-   **[RAG Architect](rag-architect.md)**
 
     ---
 
-    The RAG (Retrieval-Augmented Generation) Architect skill provides comprehensive tools and knowledge for designing, im...
-
--   **[Release Manager](release-manager.md)**
-
-    ---
-
-    Tier: POWERFUL
+    Design, tune, and evaluate production RAG pipelines with three deterministic tools. Run the tools against the actual ...
 
 -   **[Runbook Generator](runbook-generator.md)**
 
@@ -225,7 +231,7 @@ description: "72 engineering - powerful skills — advanced agent-native skill a
 
     ---
 
-    ---
+    Tier: POWERFUL · Category: Engineering Quality Assurance · Dependencies: None (Python stdlib only)
 
 -   **[SLO Architect](slo-architect.md)**
 
@@ -244,6 +250,12 @@ description: "72 engineering - powerful skills — advanced agent-native skill a
     ---
 
     The operational companion to database design. While database-designer focuses on schema architecture and database-sch...
+
+-   **[Strict API Verification](strict-api.md)**
+
+    ---
+
+    Inventing a function that doesn't exist is the opposite of efficiency. You wrote a line that looks minimal. You shipp...
 
 -   **[TC Tracker](tc-tracker.md)**
 

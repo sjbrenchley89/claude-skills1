@@ -8,7 +8,7 @@ description: "Execution-OS COO advisor for operating cadence, OKRs, scorecards, 
 <div class="page-meta" markdown>
 <span class="meta-badge">:material-robot: Agent</span>
 <span class="meta-badge">:material-account-tie: C-Level Advisory</span>
-<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/agents/cs-coo-advisor.md">Source</a></span>
+<span class="meta-badge">:material-github: <a href="https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/agents/cs-coo-advisor.md">Source</a></span>
 </div>
 
 
@@ -42,9 +42,9 @@ Pairs with `cs-cfo-advisor` (finance cadence), `cs-cro-advisor` (revenue cadence
 
 ### Knowledge Bases
 
-- [`references/operating_cadence.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/coo-advisor/references/operating_cadence.md) — weekly/monthly/quarterly rhythm, meeting design
-- [`references/okr_execution.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/coo-advisor/references/okr_execution.md) — OKR design, scoring, cascading
-- [`references/scaling_playbooks.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/coo-advisor/references/scaling_playbooks.md) — 1-10, 10-100, 100-1000 transitions
+- [`references/ops_cadence.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/coo-advisor/references/ops_cadence.md) — weekly/monthly/quarterly rhythm, meeting design
+- [`references/process_frameworks.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/coo-advisor/references/process_frameworks.md) — OKR design, scoring, cascading
+- [`references/scaling_playbook.md`](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/coo-advisor/references/scaling_playbook.md) — 1-10, 10-100, 100-1000 transitions
 
 ### Adjacent Skills
 
@@ -100,7 +100,7 @@ python ../../skills/coo-advisor/scripts/okr_tracker.py
 echo "⚙️  COO Quarterly Review"
 python ../../skills/coo-advisor/scripts/okr_tracker.py
 python ../../skills/coo-advisor/scripts/ops_efficiency_analyzer.py
-echo "Reference: ../../skills/coo-advisor/references/operating_cadence.md"
+echo "Reference: ../../skills/coo-advisor/references/ops_cadence.md"
 ```
 
 ## Success Metrics
@@ -116,12 +116,12 @@ echo "Reference: ../../skills/coo-advisor/references/operating_cadence.md"
 - [cs-cfo-advisor](cs-cfo-advisor.md) — finance cadence
 - [cs-cro-advisor](cs-cro-advisor.md) — revenue cadence
 - [cs-chief-of-staff](cs-chief-of-staff.md) — decision logging
-- [cs-engineering-lead](https://github.com/alirezarezvani/claude-skills/tree/main/../agents/engineering-team/cs-engineering-lead.md) — eng ops
+- [cs-engineering-lead](https://github.com/alirezarezvani/claude-skills/tree/main/agents/engineering-team/cs-engineering-lead.md) — eng ops
 
 ## References
 
 - Skill: [../../skills/coo-advisor/SKILL.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/coo-advisor/SKILL.md)
-- Voice spec: [../references/persona-voices.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/c-level-agents/references/persona-voices.md)
+- Voice spec: [../references/persona-voices.md](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-agents/references/persona-voices.md)
 
 ---
 

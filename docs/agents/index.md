@@ -1,13 +1,13 @@
 ---
 title: "AI Coding Agents — Agent-Native Orchestrators & Codex Skills"
-description: "75 agent-native orchestrators for Claude Code, Codex CLI, and Gemini CLI — multi-skill AI agents across engineering, product, marketing, and more."
+description: "98 agent-native orchestrators for Claude Code, Codex CLI, and Gemini CLI — multi-skill AI agents across engineering, product, marketing, and more."
 ---
 
 <div class="domain-header" markdown>
 
 # :material-robot: Agents
 
-<p class="domain-count">75 agents that orchestrate skills across domains</p>
+<p class="domain-count">98 agents that orchestrate skills across domains</p>
 
 </div>
 
@@ -30,6 +30,24 @@ description: "75 agent-native orchestrators for Claude Code, Codex CLI, and Gemi
     ---
 
     C-Level Advisory
+
+-   :material-rocket-launch:{ .lg .middle } **[cs-backend-engineer — Backend Orchestrator](cs-backend-engineer.md)**
+
+    ---
+
+    Engineering - POWERFUL
+
+-   :material-rocket-launch:{ .lg .middle } **[cs-frontend-engineer — Frontend Orchestrator](cs-frontend-engineer.md)**
+
+    ---
+
+    Engineering - POWERFUL
+
+-   :material-rocket-launch:{ .lg .middle } **[cs-fullstack-engineer — Fullstack Orchestrator](cs-fullstack-engineer.md)**
+
+    ---
+
+    Engineering - POWERFUL
 
 -   :material-rocket-launch:{ .lg .middle } **[karpathy-reviewer](cs-karpathy-reviewer.md)**
 
@@ -92,6 +110,12 @@ description: "75 agent-native orchestrators for Claude Code, Codex CLI, and Gemi
     Marketing
 
 -   :material-bullhorn-outline:{ .lg .middle } **[Demand Generation Specialist Agent](cs-demand-gen-specialist.md)**
+
+    ---
+
+    Marketing
+
+-   :material-bullhorn-outline:{ .lg .middle } **[cs-webinar-marketer — Webinar & Virtual Event Specialist](cs-webinar-marketer.md)**
 
     ---
 
@@ -223,6 +247,18 @@ description: "75 agent-native orchestrators for Claude Code, Codex CLI, and Gemi
 
     Engineering - Core
 
+-   :material-rocket-launch:{ .lg .middle } **[Harness Runner](harness-runner.md)**
+
+    ---
+
+    Engineering - POWERFUL
+
+-   :material-rocket-launch:{ .lg .middle } **[Memory Curator](cs-memory-curator.md)**
+
+    ---
+
+    Engineering - POWERFUL
+
 -   :material-rocket-launch:{ .lg .middle } **[Hub Coordinator Agent](hub-coordinator.md)**
 
     ---
@@ -235,7 +271,19 @@ description: "75 agent-native orchestrators for Claude Code, Codex CLI, and Gemi
 
     Engineering - POWERFUL
 
+-   :material-rocket-launch:{ .lg .middle } **[Book-to-Skill Converter Agent](cs-book-to-skill.md)**
+
+    ---
+
+    Engineering - POWERFUL
+
 -   :material-rocket-launch:{ .lg .middle } **[Caveman Mode Agent](cs-caveman-mode.md)**
+
+    ---
+
+    Engineering - POWERFUL
+
+-   :material-rocket-launch:{ .lg .middle } **[cs-claude-coach — Power-User Coach Persona](cs-claude-coach.md)**
 
     ---
 
@@ -254,6 +302,12 @@ description: "75 agent-native orchestrators for Claude Code, Codex CLI, and Gemi
     Engineering - POWERFUL
 
 -   :material-rocket-launch:{ .lg .middle } **[Handoff Author Agent](cs-handoff-author.md)**
+
+    ---
+
+    Engineering - POWERFUL
+
+-   :material-rocket-launch:{ .lg .middle } **[Human Gate Agent](cs-human-gate.md)**
 
     ---
 
@@ -283,85 +337,49 @@ description: "75 agent-native orchestrators for Claude Code, Codex CLI, and Gemi
 
     Engineering - POWERFUL
 
+-   :material-rocket-launch:{ .lg .middle } **[Memory Engineer](cs-memory-engineer.md)**
+
+    ---
+
+    Engineering - POWERFUL
+
+-   :material-rocket-launch:{ .lg .middle } **[Skill Doctor](cs-skill-doctor.md)**
+
+    ---
+
+    Engineering - POWERFUL
+
+-   :material-rocket-launch:{ .lg .middle } **[Scraping Architect](cs-scraping-architect.md)**
+
+    ---
+
+    Engineering - POWERFUL
+
+-   :material-rocket-launch:{ .lg .middle } **[Workflow Architect Agent](cs-workflow-architect.md)**
+
+    ---
+
+    Engineering - POWERFUL
+
 -   :material-rocket-launch:{ .lg .middle } **[Skill Author Agent](cs-skill-author.md)**
 
     ---
 
     Engineering - POWERFUL
 
--   :material-account-tie:{ .lg .middle } **[Chief AI Officer Advisor Agent](cs-caio-advisor.md)**
+-   :material-lightbulb-outline:{ .lg .middle } **[Product Orchestrator](cs-product-orchestrator.md)**
 
     ---
 
-    C-Level Advisory
+    Product
 
--   :material-account-tie:{ .lg .middle } **[Chief Customer Officer Advisor Agent](cs-cco-advisor.md)**
-
-    ---
-
-    C-Level Advisory
-
--   :material-account-tie:{ .lg .middle } **[Chief Data Officer Advisor Agent](cs-cdo-advisor.md)**
+-   :material-clipboard-check-outline:{ .lg .middle } **[PM Orchestrator](cs-pm-orchestrator.md)**
 
     ---
 
-    C-Level Advisory
+    Project Management
 
--   :material-account-tie:{ .lg .middle } **[CFO Advisor Agent](cs-cfo-advisor.md)**
-
-    ---
-
-    C-Level Advisory
-
--   :material-account-tie:{ .lg .middle } **[Chief of Staff Agent](cs-chief-of-staff.md)**
-
-    ---
-
-    C-Level Advisory
-
--   :material-account-tie:{ .lg .middle } **[CHRO Advisor Agent](cs-chro-advisor.md)**
-
-    ---
-
-    C-Level Advisory
-
--   :material-account-tie:{ .lg .middle } **[CISO Advisor Agent](cs-ciso-advisor.md)**
-
-    ---
-
-    C-Level Advisory
-
--   :material-account-tie:{ .lg .middle } **[CMO Advisor Agent](cs-cmo-advisor.md)**
-
-    ---
-
-    C-Level Advisory
-
--   :material-account-tie:{ .lg .middle } **[COO Advisor Agent](cs-coo-advisor.md)**
-
-    ---
-
-    C-Level Advisory
-
--   :material-account-tie:{ .lg .middle } **[CPO Advisor Agent](cs-cpo-advisor.md)**
-
-    ---
-
-    C-Level Advisory
-
--   :material-account-tie:{ .lg .middle } **[CRO Advisor Agent](cs-cro-advisor.md)**
-
-    ---
-
-    C-Level Advisory
-
--   :material-account-tie:{ .lg .middle } **[General Counsel Advisor Agent](cs-general-counsel-advisor.md)**
-
-    ---
-
-    C-Level Advisory
-
--   :material-account-tie:{ .lg .middle } **[VP of Engineering Advisor Agent](cs-vpe-advisor.md)**
+-   :material-account-tie:{ .lg .middle } **[Company Architect (cs-arquiteto)](cs-arquiteto.md)**
 
     ---
 
@@ -373,7 +391,19 @@ description: "75 agent-native orchestrators for Claude Code, Codex CLI, and Gemi
 
     C-Level Advisory
 
+-   :material-account:{ .lg .middle } **[Andreessen Agent](cs-andreessen.md)**
+
+    ---
+
+    Productivity
+
 -   :material-account:{ .lg .middle } **[Capture Agent](cs-capture.md)**
+
+    ---
+
+    Productivity
+
+-   :material-account:{ .lg .middle } **[Deep Work Agent](cs-deep-work.md)**
 
     ---
 
@@ -391,7 +421,25 @@ description: "75 agent-native orchestrators for Claude Code, Codex CLI, and Gemi
 
     Productivity
 
+-   :material-account:{ .lg .middle } **[Meeting Discipline Agent](cs-meeting-discipline.md)**
+
+    ---
+
+    Productivity
+
 -   :material-account:{ .lg .middle } **[Reflect Agent](cs-reflect.md)**
+
+    ---
+
+    Productivity
+
+-   :material-account:{ .lg .middle } **[Roast Judge Agent](cs-roast-judge.md)**
+
+    ---
+
+    Productivity
+
+-   :material-account:{ .lg .middle } **[Weekly Review Agent](cs-weekly-review.md)**
 
     ---
 
@@ -402,6 +450,12 @@ description: "75 agent-native orchestrators for Claude Code, Codex CLI, and Gemi
     ---
 
     Marketing
+
+-   :material-account:{ .lg .middle } **[Deep Research Agent](cs-deep-research.md)**
+
+    ---
+
+    Research
 
 -   :material-account:{ .lg .middle } **[Dossier Agent](cs-dossier.md)**
 
@@ -462,5 +516,89 @@ description: "75 agent-native orchestrators for Claude Code, Codex CLI, and Gemi
     ---
 
     Commercial
+
+-   :material-account:{ .lg .middle } **[cs-research-ops-orchestrator — Evidence-first R&D operations lead](cs-research-ops-orchestrator.md)**
+
+    ---
+
+    Research Ops
+
+-   :material-account:{ .lg .middle } **[EU AI Act Compliance Agent](cs-ai-act-compliance.md)**
+
+    ---
+
+    Compliance Os
+
+-   :material-account:{ .lg .middle } **[AIMS ISO 42001 Specialist Agent](cs-aims-iso42001.md)**
+
+    ---
+
+    Compliance Os
+
+-   :material-account:{ .lg .middle } **[ISO 27001 ISMS Auditor Agent](cs-ciso-iso27001.md)**
+
+    ---
+
+    Compliance Os
+
+-   :material-account:{ .lg .middle } **[Compliance Officer Agent (Multi-Framework Orchestrator)](cs-compliance-officer.md)**
+
+    ---
+
+    Compliance Os
+
+-   :material-account:{ .lg .middle } **[ISO 13485 QMS Auditor Agent](cs-cqm-iso13485.md)**
+
+    ---
+
+    Compliance Os
+
+-   :material-account:{ .lg .middle } **[GDPR DPO Auditor Agent](cs-dpo-gdpr.md)**
+
+    ---
+
+    Compliance Os
+
+-   :material-account:{ .lg .middle } **[FDA QSR Auditor Agent](cs-fda-qsr-auditor.md)**
+
+    ---
+
+    Compliance Os
+
+-   :material-account:{ .lg .middle } **[SOC 2 Type II Auditor Agent](cs-soc2-auditor.md)**
+
+    ---
+
+    Compliance Os
+
+-   :material-language-html5:{ .lg .middle } **[cs-markdown-html-orchestrator — Density-first markdown-to-HTML converter](cs-markdown-html-orchestrator.md)**
+
+    ---
+
+    Markdown to HTML
+
+-   :material-rocket-launch-outline:{ .lg .middle } **[cs-agent-deployer — Phase 4 specialist (the recurring loop)](cs-agent-deployer.md)**
+
+    ---
+
+    Agent Launcher
+
+-   :material-rocket-launch-outline:{ .lg .middle } **[cs-agent-grader — Phase 3 specialist (the loop)](cs-agent-grader.md)**
+
+    ---
+
+    Agent Launcher
+
+-   :material-rocket-launch-outline:{ .lg .middle } **[cs-agent-interviewer — Phase 1 specialist](cs-agent-interviewer.md)**
+
+    ---
+
+    Agent Launcher
+
+-   :material-rocket-launch-outline:{ .lg .middle } **[cs-agent-launcher-orchestrator — the session-goal router](cs-agent-launcher-orchestrator.md)**
+
+    ---
+
+    Agent Launcher
 
 </div>
